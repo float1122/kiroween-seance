@@ -11,7 +11,7 @@
   --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+body { background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; overflow-x: clip; }
 
 .seance {
   min-height: 100dvh;
@@ -70,7 +70,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--serif); lin
   border: 1px solid var(--amber);
   border-radius: 50%;
   box-shadow: 0 0 1.4rem rgba(208, 123, 42, 0.45);
-  transition: left 0.38s ease-in-out, top 0.38s ease-in-out;
+  transition: left 0.3s ease-in-out, top 0.3s ease-in-out;
   will-change: left, top;
   z-index: 2;
 }
@@ -104,6 +104,8 @@ body { background: var(--bg); color: var(--text); font-family: var(--serif); lin
   min-height: 0.75rem;
 }
 .candle.lit .candle-name { color: var(--gold); }
+.candle.dimmed .candle-name { color: var(--muted); opacity: 0.85; }
+.candle.dimmed .wax { opacity: 0.55; }
 
 @keyframes flicker {
   0%   { opacity: 1;    transform: translateY(0) scale(1); }
@@ -114,7 +116,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--serif); lin
 }
 
 /* ---------- Ask row ---------- */
-.ask { display: flex; align-items: center; gap: 0.5rem; flex-wrap: nowrap; }
+.ask { display: flex; align-items: center; gap: 0.5rem; flex-wrap: nowrap; min-width: 0; max-width: 100%; }
 .ask-label { white-space: nowrap; font-size: 0.85rem; font-style: italic; color: var(--muted); }
 .ask-input {
   flex: 1 1 auto; min-width: 0;
@@ -143,12 +145,14 @@ body { background: var(--bg); color: var(--text); font-family: var(--serif); lin
 
 /* ---------- Cards ---------- */
 .cards {
-  flex: 1 1 auto; min-height: 0;
+  flex: 1 1 auto; min-height: 0; min-width: 0; max-width: 100%;
   display: grid; gap: 0.5rem;
   align-content: start;
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
 }
 .card {
+  min-width: 0; max-width: 100%;
   background: var(--card);
   border: 1px solid var(--hairline);
   border-left: 2px solid var(--gold);
@@ -161,7 +165,7 @@ body { background: var(--bg); color: var(--text); font-family: var(--serif); lin
   from { opacity: 0; transform: translateY(0.5rem); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.card-head { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; }
+.card-head { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; min-width: 0; }
 .card-name {
   font-size: clamp(0.8rem, 2vw, 0.95rem);
   letter-spacing: 0.16em;
@@ -169,13 +173,14 @@ body { background: var(--bg); color: var(--text); font-family: var(--serif); lin
   color: var(--gold);
 }
 .card-reply-tag { font-size: 0.68rem; font-style: italic; color: var(--muted); }
-.card-answer { font-size: clamp(0.74rem, 1.9vw, 0.88rem); line-height: 1.55; margin-top: 0.25rem; }
+.card-answer { font-size: clamp(0.74rem, 1.9vw, 0.88rem); line-height: 1.55; margin-top: 0.25rem; overflow-wrap: break-word; }
 .card-quote {
   margin-top: 0.35rem;
   padding-left: 0.6rem;
   border-left: 1px solid var(--hairline);
   font-size: clamp(0.68rem, 1.7vw, 0.8rem);
   font-style: italic;
+  overflow-wrap: break-word;
 }
 .card-quote cite { display: block; margin-top: 0.15rem; font-style: normal; }
 .card-quote cite, .card-quote cite a { color: var(--muted); }
@@ -187,10 +192,13 @@ body { background: var(--bg); color: var(--text); font-family: var(--serif); lin
 
 /* ---------- Small screens: keep everything in one viewport ---------- */
 @media (max-width: 480px) {
-  .stage { flex-direction: column; gap: 0.4rem; }
+  .stage { flex-direction: column; gap: 0.4rem; min-width: 0; }
   .ouija { width: min(11.5rem, 30vmin); }
   .ask { flex-wrap: wrap; }
   .ask-label { flex-basis: 100%; order: -1; }
+  .ask-button { flex: 0 0 auto; }
+  .candles { flex-wrap: nowrap; min-width: 0; }
+  .candle-name { font-size: 0.5rem; letter-spacing: 0.06em; }
   .cards { gap: 0.4rem; }
   .card { padding: 0.4rem 0.6rem; }
 }

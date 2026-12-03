@@ -90,13 +90,13 @@ async function glideToLetter(letter) {
   if (span) span.classList.add("glow");
   els.planchette.style.left = pos.x + "%";
   els.planchette.style.top = pos.y + "%";
-  await sleep(REDUCED_MOTION.matches ? 0 : 420);
-  if (span) setTimeout(() => span.classList.remove("glow"), 600);
+  await sleep(REDUCED_MOTION.matches ? 0 : 360);
+  if (span) setTimeout(() => span.classList.remove("glow"), 400);
 }
 
 async function spellName(name) {
   const letters = name.toUpperCase().replace(/[^A-Z]/g, "").split("");
-  if (REDUCED_MOTION.matches) {
+  if (REDUCED_MOTION.matches) { // instant state change, no glide
     const last = LETTER_POSITIONS[letters[letters.length - 1]] || { x: 50, y: 50 };
     els.planchette.style.left = last.x + "%";
     els.planchette.style.top = last.y + "%";
@@ -107,12 +107,13 @@ async function spellName(name) {
 
 function lightCandle(index, name) {
   els.candles[index].classList.add("lit");
+  els.candles[index].classList.remove("dimmed");
   els.candleNames[index].textContent = name;
 }
 
+/* Candles dim at the end, but the summoned names stay in place. */
 function extinguishCandles() {
-  els.candles.forEach((c) => c.classList.remove("lit"));
-  els.candleNames.forEach((n) => (n.textContent = "?"));
+  els.candles.forEach((c) => { c.classList.remove("lit"); c.classList.add("dimmed"); });
 }
 
 function resetPlanchette() {
@@ -130,19 +131,18 @@ async function fetchSeance(worry) {
   if (res.status === 429) throw Object.assign(new Error("cap"), { cap: true });
   if (!res.ok) throw new Error("api-" + res.status);
   const data = await res.json();
-  if (!data || !Array.isArray(data.answers) || data.answers.length !== 3) {
-    throw new Error("malformed");
-  }
+  if (!data || !Array.isArray(data.answers) || data.answers.length !== 3) throw new Error("malformed");
   return { source: "api", answers: data.answers };
 }
 
 /* Local rehearsal: 3 of 5, sequenced, real quotes, reactive openers. */
 function demoSeance() {
-  const ids = Object.keys(ROSTER);
-  for (let i = ids.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [ids[i], ids[j]] = [ids[j], ids[i]];
-  }  const picks = ids.slice(0, 3);
+  const pool = Object.keys(ROSTER);
+  const picks = [];
+  while (picks.length < 3) {
+    const id = pool[Math.floor(Math.random() * pool.length)];
+    if (!picks.includes(id)) picks.push(id);
+  }
   const answers = picks.map((id, i) => {
     const p = ROSTER[id];
     let answer = p.demoAnswer;
@@ -230,12 +230,12 @@ async function runSeance(payload) {
     const a = answers[i];
     const name = (ROSTER[a.philosopher] && ROSTER[a.philosopher].name) || a.philosopher;
     els.status.textContent = "The planchette stirs\u2026 " + name + " draws near.";
+    lightCandle(i, name); // candle and name appear as the philosopher arrives
     await spellName(name);
-    lightCandle(i, name);
     renderCard(a, name);
-    await sleep(REDUCED_MOTION.matches ? 0 : 500);
+    await sleep(REDUCED_MOTION.matches ? 0 : 380);
   }
-  await sleep(REDUCED_MOTION.matches ? 0 : 600);
+  await sleep(REDUCED_MOTION.matches ? 0 : 450);
   extinguishCandles();
   resetPlanchette();
 }
