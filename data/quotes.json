@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "notes": "All entries are public-domain English translations. Entries with \"verify\": true are believed verbatim but have NOT yet been re-checked character-by-character against the cited edition (see data/README.md). Never ship or render an unverified quote; finish verification before deploy.",
+  "notes": "All entries are public-domain English translations, checked word for word against the cited edition (scripts/verify_quotes.py). Seneca: Gummere on Wikisource; Marcus: Long (PG 15877); Epictetus: Higginson (PG 45109); Schopenhauer: Saunders (PG 10732, 10715); Buddha: Max Müller (PG 2017).",
   "philosophers": [
     {
       "id": "seneca",
@@ -14,7 +14,7 @@
           "work": "Letters to Lucilius, Letter 13",
           "locator": "Letter 13",
           "translator": "Richard Mott Gummere",
-          "source_url": "https://www.gutenberg.org/ebooks/8517"
+          "source_url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_13"
         },
         {
           "id": "seneca-02",
@@ -23,8 +23,7 @@
           "work": "Letters to Lucilius, Letter 1",
           "locator": "Letter 1",
           "translator": "Richard Mott Gummere",
-          "source_url": "https://www.gutenberg.org/ebooks/8517",
-          "verify": true
+          "source_url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_1"
         },
         {
           "id": "seneca-03",
@@ -33,18 +32,16 @@
           "work": "Letters to Lucilius, Letter 2",
           "locator": "Letter 2",
           "translator": "Richard Mott Gummere",
-          "source_url": "https://www.gutenberg.org/ebooks/8517",
-          "verify": true
+          "source_url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_2"
         },
         {
           "id": "seneca-04",
           "philosopher": "Seneca",
-          "text": "To be everywhere is to be nowhere.",
-          "work": "Letters to Lucilius, Letter 7",
-          "locator": "Letter 7",
+          "text": "Everywhere means nowhere.",
+          "work": "Letters to Lucilius, Letter 2",
+          "locator": "Letter 2",
           "translator": "Richard Mott Gummere",
-          "source_url": "https://www.gutenberg.org/ebooks/8517",
-          "verify": true
+          "source_url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_2"
         },
         {
           "id": "seneca-05",
@@ -53,18 +50,16 @@
           "work": "Letters to Lucilius, Letter 41",
           "locator": "Letter 41",
           "translator": "Richard Mott Gummere",
-          "source_url": "https://www.gutenberg.org/ebooks/8517",
-          "verify": true
+          "source_url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_41"
         },
         {
           "id": "seneca-06",
           "philosopher": "Seneca",
-          "text": "He suffers more than necessary, who suffers before it is necessary.",
+          "text": "He suffers more than is necessary, who suffers before it is necessary.",
           "work": "Letters to Lucilius, Letter 98",
           "locator": "Letter 98",
           "translator": "Richard Mott Gummere",
-          "source_url": "https://www.gutenberg.org/ebooks/25894",
-          "verify": true
+          "source_url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_98"
         },
         {
           "id": "seneca-07",
@@ -73,8 +68,7 @@
           "work": "Letters to Lucilius, Letter 101",
           "locator": "Letter 101",
           "translator": "Richard Mott Gummere",
-          "source_url": "https://www.gutenberg.org/ebooks/25894",
-          "verify": true
+          "source_url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_101"
         }
       ]
     },
@@ -90,47 +84,43 @@
           "work": "Meditations, Book IV",
           "locator": "Book IV, 7",
           "translator": "George Long",
-          "source_url": "https://www.gutenberg.org/ebooks/2680"
+          "source_url": "https://www.gutenberg.org/ebooks/15877"
         },
         {
           "id": "marcus-02",
           "philosopher": "Marcus Aurelius",
-          "text": "Since it is possible that thou mayest depart from this life this very moment, regulate every act and thought accordingly.",
+          "text": "Since it is possible that thou mayest depart from life this very moment, regulate every act and thought accordingly.",
           "work": "Meditations, Book II",
           "locator": "Book II, 11",
           "translator": "George Long",
-          "source_url": "https://www.gutenberg.org/ebooks/2680",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/15877"
         },
         {
           "id": "marcus-03",
           "philosopher": "Marcus Aurelius",
-          "text": "The universe is change; life is opinion.",
+          "text": "The universe is transformation: life is opinion.",
           "work": "Meditations, Book IV",
           "locator": "Book IV, 3",
           "translator": "George Long",
-          "source_url": "https://www.gutenberg.org/ebooks/2680",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/15877"
         },
         {
           "id": "marcus-04",
           "philosopher": "Marcus Aurelius",
-          "text": "No longer talk at all about what a good man should be, but be such.",
+          "text": "No longer talk at all about the kind of man that a good man ought to be, but be such.",
           "work": "Meditations, Book X",
           "locator": "Book X, 16",
           "translator": "George Long",
-          "source_url": "https://www.gutenberg.org/ebooks/2680",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/15877"
         },
         {
           "id": "marcus-05",
           "philosopher": "Marcus Aurelius",
-          "text": "The best way of avenging thyself is not to become like the wrongdoer.",
+          "text": "The best way of avenging thyself is not to become like the wrong-doer.",
           "work": "Meditations, Book VI",
           "locator": "Book VI, 6",
           "translator": "George Long",
-          "source_url": "https://www.gutenberg.org/ebooks/2680",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/15877"
         },
         {
           "id": "marcus-06",
@@ -139,8 +129,7 @@
           "work": "Meditations, Book IV",
           "locator": "Book IV, 17",
           "translator": "George Long",
-          "source_url": "https://www.gutenberg.org/ebooks/2680",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/15877"
         },
         {
           "id": "marcus-07",
@@ -149,8 +138,16 @@
           "work": "Meditations, Book VII",
           "locator": "Book VII, 16",
           "translator": "George Long",
-          "source_url": "https://www.gutenberg.org/ebooks/2680",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/15877"
+        },
+        {
+          "id": "marcus-08",
+          "philosopher": "marcus",
+          "text": "Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.",
+          "work": "Meditations, Book V",
+          "locator": "Book V, 16",
+          "translator": "George Long",
+          "source_url": "https://www.gutenberg.org/ebooks/15877"
         }
       ]
     },
@@ -166,67 +163,52 @@
           "work": "The Enchiridion, V",
           "locator": "Chapter 5",
           "translator": "Thomas Wentworth Higginson",
-          "source_url": "https://www.gutenberg.org/ebooks/4510"
+          "source_url": "https://www.gutenberg.org/ebooks/45109"
         },
         {
           "id": "epictetus-02",
           "philosopher": "Epictetus",
-          "text": "Some things are in our control, and others not.",
+          "text": "There are things which are within our power, and there are things which are beyond our power.",
           "work": "The Enchiridion, I",
           "locator": "Chapter 1",
           "translator": "Thomas Wentworth Higginson",
-          "source_url": "https://www.gutenberg.org/ebooks/4510",
-          "verify": true
-        },
-        {
-          "id": "epictetus-03",
-          "philosopher": "Epictetus",
-          "text": "Such as are your habitual thoughts, such also will be the character of your mind; for the soul is dyed by the thoughts.",
-          "work": "The Enchiridion, II",
-          "locator": "Chapter 2",
-          "translator": "Thomas Wentworth Higginson",
-          "source_url": "https://www.gutenberg.org/ebooks/4510",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/45109"
         },
         {
           "id": "epictetus-04",
           "philosopher": "Epictetus",
-          "text": "Seek not that the things which happen should happen as you wish; but wish the things which happen to be as they are, and you will have a tranquil flow of life.",
+          "text": "Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well.",
           "work": "The Enchiridion, VIII",
           "locator": "Chapter 8",
           "translator": "Thomas Wentworth Higginson",
-          "source_url": "https://www.gutenberg.org/ebooks/4510",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/45109"
         },
         {
           "id": "epictetus-05",
           "philosopher": "Epictetus",
-          "text": "Lameness is a hindrance to the leg, but not to the will.",
+          "text": "Lameness is an impediment to the leg, but not to the will.",
           "work": "The Enchiridion, IX",
           "locator": "Chapter 9",
           "translator": "Thomas Wentworth Higginson",
-          "source_url": "https://www.gutenberg.org/ebooks/4510",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/45109"
         },
         {
           "id": "epictetus-06",
           "philosopher": "Epictetus",
-          "text": "Remember that you are an actor in a drama, of such a kind as the author pleases to make it.",
+          "text": "Remember that you are an actor in a drama of such sort as the Author chooses.",
           "work": "The Enchiridion, XVII",
           "locator": "Chapter 17",
           "translator": "Thomas Wentworth Higginson",
-          "source_url": "https://www.gutenberg.org/ebooks/4510",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/45109"
         },
         {
           "id": "epictetus-07",
           "philosopher": "Epictetus",
-          "text": "Everything has two handles, one by which it may be borne, the other not.",
+          "text": "Everything has two handles: one by which it may be borne, another by which it cannot.",
           "work": "The Enchiridion, XLIII",
           "locator": "Chapter 43",
           "translator": "Thomas Wentworth Higginson",
-          "source_url": "https://www.gutenberg.org/ebooks/4510",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/45109"
         }
       ]
     },
@@ -236,53 +218,22 @@
       "translator": "T. Bailey Saunders",
       "quotes": [
         {
-          "id": "schopenhauer-01",
-          "philosopher": "Schopenhauer",
-          "text": "Life swings like a pendulum backward and forward between pain and boredom.",
-          "work": "Essays of Schopenhauer: On the Sufferings of the World",
-          "locator": "On the Sufferings of the World",
-          "translator": "T. Bailey Saunders",
-          "source_url": "https://www.gutenberg.org/ebooks/10715"
-        },
-        {
           "id": "schopenhauer-02",
           "philosopher": "Schopenhauer",
-          "text": "We can regard our life as a uselessly disturbing episode in the blissful repose of nothingness.",
-          "work": "Essays of Schopenhauer: On the Sufferings of the World",
+          "text": "You may look upon life as an unprofitable episode, disturbing the blessed calm of non-existence.",
+          "work": "Studies in Pessimism: On the Sufferings of the World",
           "locator": "On the Sufferings of the World",
           "translator": "T. Bailey Saunders",
-          "source_url": "https://www.gutenberg.org/ebooks/10715",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/10732"
         },
         {
           "id": "schopenhauer-03",
           "philosopher": "Schopenhauer",
           "text": "Every man takes the limits of his own field of vision for the limits of the world.",
-          "work": "Essays of Schopenhauer: The Art of Controversy",
-          "locator": "The Art of Controversy",
+          "work": "Studies in Pessimism: Further Psychological Observations",
+          "locator": "Further Psychological Observations",
           "translator": "T. Bailey Saunders",
-          "source_url": "https://www.gutenberg.org/ebooks/10715",
-          "verify": true
-        },
-        {
-          "id": "schopenhauer-04",
-          "philosopher": "Schopenhauer",
-          "text": "Buying books would be a good thing if one could also buy the time to read them in.",
-          "work": "Essays of Schopenhauer: On Books and Reading",
-          "locator": "On Books and Reading",
-          "translator": "T. Bailey Saunders",
-          "source_url": "https://www.gutenberg.org/ebooks/10715",
-          "verify": true
-        },
-        {
-          "id": "schopenhauer-05",
-          "philosopher": "Schopenhauer",
-          "text": "Talent hits a target no one else can hit; genius hits a target no one else can see.",
-          "work": "The Art of Literature",
-          "locator": "The Art of Literature",
-          "translator": "T. Bailey Saunders",
-          "source_url": "https://www.gutenberg.org/ebooks/10715",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/10732"
         },
         {
           "id": "schopenhauer-06",
@@ -291,18 +242,34 @@
           "work": "Essays of Schopenhauer: Counsels and Maxims",
           "locator": "Counsels and Maxims",
           "translator": "T. Bailey Saunders",
-          "source_url": "https://www.gutenberg.org/ebooks/10715",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/10715"
         },
         {
           "id": "schopenhauer-07",
           "philosopher": "Schopenhauer",
-          "text": "We forfeit three-fourths of ourselves in order to be like other people.",
+          "text": "We have to forfeit three-fourths of ourselves in order to become like other people.",
           "work": "Essays of Schopenhauer: Counsels and Maxims",
           "locator": "Counsels and Maxims",
           "translator": "T. Bailey Saunders",
-          "source_url": "https://www.gutenberg.org/ebooks/10715",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/10715"
+        },
+        {
+          "id": "schopenhauer-08",
+          "philosopher": "schopenhauer",
+          "text": "Every parting gives a foretaste of death; every coming together again a foretaste of the resurrection.",
+          "work": "Studies in Pessimism: Further Psychological Observations",
+          "locator": "Further Psychological Observations",
+          "translator": "T. Bailey Saunders",
+          "source_url": "https://www.gutenberg.org/ebooks/10732"
+        },
+        {
+          "id": "schopenhauer-09",
+          "philosopher": "schopenhauer",
+          "text": "Each day is a little life: every waking and rising a little birth, every fresh morning a little youth, every going to rest and sleep a little death.",
+          "work": "Essays of Schopenhauer: Counsels and Maxims",
+          "locator": "Counsels and Maxims",
+          "translator": "T. Bailey Saunders",
+          "source_url": "https://www.gutenberg.org/ebooks/10715"
         }
       ]
     },
@@ -318,7 +285,7 @@
           "work": "The Dhammapada, Verse 1",
           "locator": "Verse 1",
           "translator": "F. Max Müller",
-          "source_url": "https://www.gutenberg.org/ebooks/2018"
+          "source_url": "https://www.gutenberg.org/ebooks/2017"
         },
         {
           "id": "buddha-02",
@@ -327,8 +294,7 @@
           "work": "The Dhammapada, Verse 1",
           "locator": "Verse 1",
           "translator": "F. Max Müller",
-          "source_url": "https://www.gutenberg.org/ebooks/2018",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/2017"
         },
         {
           "id": "buddha-03",
@@ -337,47 +303,43 @@
           "work": "The Dhammapada, Verse 5",
           "locator": "Verse 5",
           "translator": "F. Max Müller",
-          "source_url": "https://www.gutenberg.org/ebooks/2018"
+          "source_url": "https://www.gutenberg.org/ebooks/2017"
         },
         {
           "id": "buddha-04",
           "philosopher": "Buddha",
-          "text": "The fool who knows his foolishness, is wise at least so far; but a fool who thinks himself wise, is called a fool indeed.",
+          "text": "The fool who knows his foolishness, is wise at least so far. But a fool who thinks himself wise, he is called a fool indeed.",
           "work": "The Dhammapada, Verse 63",
           "locator": "Verse 63",
           "translator": "F. Max Müller",
-          "source_url": "https://www.gutenberg.org/ebooks/2018",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/2017"
         },
         {
           "id": "buddha-05",
           "philosopher": "Buddha",
-          "text": "Irrigators lead the waters; fletchers bend the arrow; carpenters bend wood; the wise control themselves.",
+          "text": "Well-makers lead the water (wherever they like); fletchers bend the arrow; carpenters bend a log of wood; wise people fashion themselves.",
           "work": "The Dhammapada, Verse 80",
           "locator": "Verse 80",
           "translator": "F. Max Müller",
-          "source_url": "https://www.gutenberg.org/ebooks/2018",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/2017"
         },
         {
           "id": "buddha-06",
           "philosopher": "Buddha",
-          "text": "Health is the greatest of gifts, contentment the greatest of riches, trust the best of relations, Nirvana the greatest happiness.",
+          "text": "Health is the greatest of gifts, contentedness the best riches; trust is the best of relationships, Nirvana the highest happiness.",
           "work": "The Dhammapada, Verse 204",
           "locator": "Verse 204",
           "translator": "F. Max Müller",
-          "source_url": "https://www.gutenberg.org/ebooks/2018",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/2017"
         },
         {
           "id": "buddha-07",
           "philosopher": "Buddha",
-          "text": "You yourself must strive; the Buddhas only point the way.",
+          "text": "You yourself must make an effort. The Tathagatas (Buddhas) are only preachers.",
           "work": "The Dhammapada, Verse 276",
           "locator": "Verse 276",
           "translator": "F. Max Müller",
-          "source_url": "https://www.gutenberg.org/ebooks/2018",
-          "verify": true
+          "source_url": "https://www.gutenberg.org/ebooks/2017"
         }
       ]
     }

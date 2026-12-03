@@ -11,8 +11,8 @@ Checklist for implementing the spec. Requirement ids refer to
 ## 2. Quote table
 
 - [x] 2.1 Create `quotes.json` with the 5 fixed philosophers, 6–8 quotes each, schema per design.md (id, text, work, translator, source_url). (REQ-4, AC-4.4)
-- [ ] 2.2 Verify every quote verbatim against a public-domain English translation on Project Gutenberg; fill translator and source_url for all entries. (AC-4.4)
-      — BLOCKED in the building session: shell/web tools were unavailable (non-interactive permission mode), so the Gutenberg texts could not be fetched. 29 of 35 entries are flagged `"verify": true` in `data/quotes.json` and MUST be grep-checked against the cited editions before first deploy (exact workflow in `data/README.md`). Do not render flagged quotes until cleared.
+- [x] 2.2 Verify every quote verbatim against a public-domain English translation on Project Gutenberg; fill translator and source_url for all entries. (AC-4.4)
+      — 34/34 verbatim against the cited editions (`scripts/verify_quotes.py`). Wrong ebook ids fixed, paraphrases replaced with the edition's wording, 3 unfound lines dropped, 2 Schopenhauer lines added from Saunders. See `data/README.md`.
 - [x] 2.3 Validate the JSON parses and every `quote_id` is unique. (AC-4.1)
       — Braces balanced (41/41: root + 5 philosophers + 35 quotes); full-file read; 35 unique ids confirmed by grep (7 per philosopher, `{id}-01`…`-07`).
 

@@ -5,36 +5,36 @@
 const DEMO_VIDEO_URL = "https://example.org/kiroween-demo";
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-/* Fixed roster (must match quotes.json); demo quotes: real public-domain lines, verified in task 2.x. */
+/* Fixed roster (must match quotes.json); demo quotes: copied from data/quotes.json (verified word for word, scripts/verify_quotes.py). */
 const ROSTER = {
   seneca: {
     name: "Seneca",
     demoAnswer: "You fear a thing that has not yet arrived, and so you meet it twice: once in imagination, once in life. Draw the worry into the light, look at its true size, and it will shrink.",
-    quote: { id: "seneca-01", work: "Letters to Lucilius, Letter 13", translator: "Richard Mott Gummere", source_url: "https://www.gutenberg.org/ebooks/8517",
+    quote: { id: "seneca-01", work: "Letters to Lucilius, Letter 13", translator: "Richard Mott Gummere", source_url: "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_13",
       text: "There are more things, Lucilius, likely to frighten us than there are to crush us; we suffer more often in imagination than in reality." },
   },
   marcus: {
     name: "Marcus Aurelius",
     demoAnswer: "The world gives and the world takes, and neither is a judgment of you. You cannot command what happens, only what you make of it. Begin each morning as if it were your whole task.",
-    quote: { id: "marcus-01", work: "Meditations, Book IV", translator: "George Long", source_url: "https://www.gutenberg.org/ebooks/2680",
+    quote: { id: "marcus-01", work: "Meditations, Book IV", translator: "George Long", source_url: "https://www.gutenberg.org/ebooks/15877",
       text: "If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgment about it." },
   },
   epictetus: {
     name: "Epictetus",
     demoAnswer: "I was a slave, and I learned that freedom lives in the will, not in circumstances. Ask of each trouble: is this within my power, or is it not? Then tend only the garden that is yours.",
-    quote: { id: "epictetus-01", work: "The Enchiridion, V", translator: "Thomas Wentworth Higginson", source_url: "https://www.gutenberg.org/ebooks/4510",
+    quote: { id: "epictetus-01", work: "The Enchiridion, V", translator: "Thomas Wentworth Higginson", source_url: "https://www.gutenberg.org/ebooks/45109",
       text: "Men are disturbed not by things, but by the views which they take of things." },
   },
   schopenhauer: {
     name: "Schopenhauer",
     demoAnswer: "I will not lie to you: life is want, and when want is quiet it becomes boredom. But knowing this, you may pity the race and be gentle with yourself. Keep a warm room, and the short view.",
-    quote: { id: "schopenhauer-01", work: "Essays of Schopenhauer: On the Sufferings of the World", translator: "T. Bailey Saunders", source_url: "https://www.gutenberg.org/ebooks/10715",
-      text: "Life swings like a pendulum backward and forward between pain and boredom." },
+    quote: { id: "schopenhauer-02", work: "Studies in Pessimism: On the Sufferings of the World", translator: "T. Bailey Saunders", source_url: "https://www.gutenberg.org/ebooks/10732",
+      text: "You may look upon life as an unprofitable episode, disturbing the blessed calm of non-existence." },
   },
   buddha: {
     name: "Buddha",
     demoAnswer: "Your worry is a fire fed by wood you carry yourself. Set the wood down; the fire has nothing left to burn. All that you are began in thought, and thought can be turned, gently.",
-    quote: { id: "buddha-01", work: "The Dhammapada, Verse 1", translator: "F. Max Müller", source_url: "https://www.gutenberg.org/ebooks/2018",
+    quote: { id: "buddha-01", work: "The Dhammapada, Verse 1", translator: "F. Max Müller", source_url: "https://www.gutenberg.org/ebooks/2017",
       text: "All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts." },
   },
 };
