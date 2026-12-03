@@ -2,7 +2,7 @@
 "use strict";
 
 // Set before ship: the recorded demo video shown when the daily cap is hit.
-const DEMO_VIDEO_URL = "https://example.org/kiroween-demo";
+const DEMO_VIDEO_URL = "https://youtu.be/4xaR3sn6nXA";
 const REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 /* Fixed roster (must match quotes.json); demo quotes: copied from data/quotes.json (verified word for word, scripts/verify_quotes.py). */
