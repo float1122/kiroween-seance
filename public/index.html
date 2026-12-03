@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Philosophers' Séance</title>
+  <meta name="description" content="Ask the dead. Three long-gone philosophers answer your worry, each with a line from their own work." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="seance">
+
+    <header class="masthead">
+      <div class="masthead-flame" aria-hidden="true"></div>
+      <h1 class="title">Philosophers&rsquo; S&eacute;ance</h1>
+      <p class="subtitle">Ask the dead. They are kinder than you fear.</p>
+    </header>
+
+    <section class="stage" aria-hidden="false">
+      <div class="ouija" id="ouija">
+        <div class="ouija-ring" id="ring"></div>
+        <div class="planchette" id="planchette" role="img" aria-label="Planchette on the ouija board">✦</div>
+      </div>
+
+      <div class="candles" id="candles" aria-label="Three candles, one for each summoned philosopher">
+        <div class="candle" id="candle-1">
+          <span class="flame" aria-hidden="true"></span>
+          <span class="wax" aria-hidden="true"></span>
+          <span class="candle-name" id="candle-name-1">?</span>
+        </div>
+        <div class="candle" id="candle-2">
+          <span class="flame" aria-hidden="true"></span>
+          <span class="wax" aria-hidden="true"></span>
+          <span class="candle-name" id="candle-name-2">?</span>
+        </div>
+        <div class="candle" id="candle-3">
+          <span class="flame" aria-hidden="true"></span>
+          <span class="wax" aria-hidden="true"></span>
+          <span class="candle-name" id="candle-name-3">?</span>
+        </div>
+      </div>
+    </section>
+
+    <form class="ask" id="ask" autocomplete="off">
+      <label class="ask-label" for="worry">Ask the dead</label>
+      <input class="ask-input" id="worry" name="worry" type="text" maxlength="200"
+             placeholder="One worry, in one line&hellip;" required />
+      <button class="ask-button" id="summon" type="submit">Summon</button>
+      <p class="ask-error" id="askError" role="alert" aria-live="assertive" hidden></p>
+    </form>
+
+    <section class="cards" id="cards" aria-live="polite" aria-label="Answers from the dead">
+      <!-- Answer cards are rendered here by app.js. -->
+    </section>
+
+    <p class="status" id="status" aria-live="polite"></p>
+
+    <footer class="footer">
+      <p>made by FLOAT &middot; <a href="https://kiroween.example/entries" rel="noopener">more entries</a></p>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

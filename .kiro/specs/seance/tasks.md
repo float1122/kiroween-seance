@@ -5,8 +5,8 @@ Checklist for implementing the spec. Requirement ids refer to
 
 ## 1. Scaffold
 
-- [ ] 1.1 Create `index.html` with page skeleton: header, ouija ring, three candles, input row, three card slots, footer. (REQ-5)
-- [ ] 1.2 Add responsive layout that fits one viewport at 390px and 1440px. (REQ-5, AC-5.4)
+- [x] 1.1 Create `index.html` with page skeleton: header, ouija ring, three candles, input row, three card slots, footer. (REQ-5)
+- [x] 1.2 Add responsive layout that fits one viewport at 390px and 1440px. (REQ-5, AC-5.4)
 
 ## 2. Quote table
 
@@ -27,20 +27,20 @@ Checklist for implementing the spec. Requirement ids refer to
 
 ## 4. Frontend séance flow
 
-- [ ] 4.1 Submit handler: disable input and Summon while running. (AC-1.3)
-- [ ] 4.2 Render philosopher cards as answers arrive; light one candle per philosopher; label "replies to {name}" on cards 2–3. (AC-2.2, AC-3.3)
-- [ ] 4.3 Render quote block: text, work, source link. (AC-4.3)
-- [ ] 4.4 Séance end: extinguish candles, show "Ask again" that resets the flow. (AC-2.3)
-- [ ] 4.5 Handle 429: "The spirits rest. Come back tomorrow." plus demo-video link. (AC-6.2)
-- [ ] 4.6 Gentle fallback when a philosopher's answer fails. (design/Error handling)
+- [x] 4.1 Submit handler: disable input and Summon while running. (AC-1.3)
+- [x] 4.2 Render philosopher cards as answers arrive; light one candle per philosopher; label "replies to {name}" on cards 2–3. (AC-2.2, AC-3.3)
+- [x] 4.3 Render quote block: text, work, source link. (AC-4.3)
+- [x] 4.4 Séance end: extinguish candles, show "Ask again" that resets the flow. (AC-2.3)
+- [x] 4.5 Handle 429: "The spirits rest. Come back tomorrow." plus demo-video link. (AC-6.2)
+- [x] 4.6 Gentle fallback when a philosopher's answer fails. (design/Error handling)
 
 ## 5. Animation and a11y
 
-- [ ] 5.1 Planchette glides along the letter ring tracing each philosopher's name on summon. (AC-5.1)
-- [ ] 5.2 CSS-only candle flicker; no images, no sound. (AC-5.2)
-- [ ] 5.3 `prefers-reduced-motion` support: animations replaced with instant state changes. (AC-5.3)
-- [ ] 5.4 Contrast check: body and quote text ≥ 4.5:1 on the dark background. (design/Accessibility)
-- [ ] 5.5 Keyboard-reachable input/button/cards; `aria-live="polite"` on the answer region. (design/Accessibility)
+- [x] 5.1 Planchette glides along the letter ring tracing each philosopher's name on summon. (AC-5.1)
+- [x] 5.2 CSS-only candle flicker; no images, no sound. (AC-5.2)
+- [x] 5.3 `prefers-reduced-motion` support: animations replaced with instant state changes. (AC-5.3)
+- [x] 5.4 Contrast check: body and quote text ≥ 4.5:1 on the dark background. (design/Accessibility)
+- [x] 5.5 Keyboard-reachable input/button/cards; `aria-live="polite"` on the answer region. (design/Accessibility)
 
 ## 6. Verification and ship
 
