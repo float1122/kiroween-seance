@@ -206,6 +206,20 @@ test("POST /api/seance: invalid then valid quote_id -> retry succeeds", async (t
   }
 });
 
+test("POST /api/seance: transient Gemini 503 is retried with backoff, no fallback", async (t) => {
+  const fetchMock = installFetch((n, url, init) => {
+    if (n === 1) return new Response("{}", { status: 503 }); // first philosopher, first try: overloaded
+    return cooperativeFetch("Through the static, a clear voice.")(n, url, init);
+  });
+  t.after(() => fetchMock.restore());
+
+  const res = await onRequestPost({ request: postRequest("Will the noise ever stop?"), env: makeEnv() });
+  assert.equal(res.status, 200);
+  const { answers } = await res.json();
+  for (const a of answers) assert.equal(a.answer, "Through the static, a clear voice.");
+  assert.equal(fetchMock.calls.length, 4, "one 503 + three good calls");
+});
+
 test("POST /api/seance: daily cap — +6 slots per seance (worst-case model calls), 429 when exceeded", async (t) => {
   const fetchMock = installFetch(cooperativeFetch("A word from the other side."));
   t.after(() => fetchMock.restore());
