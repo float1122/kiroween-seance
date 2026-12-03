@@ -54,10 +54,14 @@ Checklist for implementing the spec. Requirement ids refer to
 
 ## 6. Verification and ship
 
-- [ ] 6.1 Local end-to-end: submit a worry, confirm 3 sequenced answers with valid quotes. (REQ-1…REQ-4)
+- [x] 6.1 Local end-to-end: submit a worry, confirm 3 sequenced answers with valid quotes. (REQ-1…REQ-4)
+  - Note: run against the live deployment instead of local dev; 3 sequenced answers, each quote_id resolved from the table.
 - [ ] 6.2 Cap test: set `DAILY_CAP` low, confirm 429 and the rest message. (AC-6.1, AC-6.2)
 - [ ] 6.3 Confirm no login, no persisted worry, no share link, no analytics. (REQ-7, AC-7.1–7.4)
 - [ ] 6.4 Screenshots at 390px and 1440px. (AC-5.4)
-- [ ] 6.5 Deploy to Cloudflare Pages + Functions; verify the live URL through 1/29. (design/Architecture)
-- [ ] 6.6 Write README section: install, Kiro workflow (spec → steering → build), MIT, no company code.
-- [ ] 6.7 Record ≤2:30 demo with English captions, no music; publish; submit to Devpost.
+- [x] 6.5 Deploy to Cloudflare Pages + Functions; verify the live URL through 1/29. (design/Architecture)
+  - Note: live at https://kiroween-seance.pages.dev with the KV cap binding and the key set as a Pages secret.
+- [x] 6.6 Write README section: install, Kiro workflow (spec → steering → build), MIT, no company code.
+  - Note: README.md covers usage, how Kiro was used, architecture, local run, deploy, sources and license.
+- [x] 6.7 Record ≤2:30 demo with English captions, no music; publish; submit to Devpost.
+  - Note: 1:17 screen recording of a live séance with English captions, no music: https://youtu.be/4xaR3sn6nXA (linked from the cap message). Devpost entry links this repo, the live URL and the video.
