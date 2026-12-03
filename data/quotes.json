@@ -1,0 +1,385 @@
+{
+  "version": 1,
+  "notes": "All entries are public-domain English translations. Entries with \"verify\": true are believed verbatim but have NOT yet been re-checked character-by-character against the cited edition (see data/README.md). Never ship or render an unverified quote; finish verification before deploy.",
+  "philosophers": [
+    {
+      "id": "seneca",
+      "name": "Seneca",
+      "translator": "Richard Mott Gummere",
+      "quotes": [
+        {
+          "id": "seneca-01",
+          "philosopher": "Seneca",
+          "text": "There are more things, Lucilius, likely to frighten us than there are to crush us; we suffer more often in imagination than in reality.",
+          "work": "Letters to Lucilius, Letter 13",
+          "locator": "Letter 13",
+          "translator": "Richard Mott Gummere",
+          "source_url": "https://www.gutenberg.org/ebooks/8517"
+        },
+        {
+          "id": "seneca-02",
+          "philosopher": "Seneca",
+          "text": "While we are postponing, life speeds by.",
+          "work": "Letters to Lucilius, Letter 1",
+          "locator": "Letter 1",
+          "translator": "Richard Mott Gummere",
+          "source_url": "https://www.gutenberg.org/ebooks/8517",
+          "verify": true
+        },
+        {
+          "id": "seneca-03",
+          "philosopher": "Seneca",
+          "text": "It is not the man who has too little, but the man who craves more, that is poor.",
+          "work": "Letters to Lucilius, Letter 2",
+          "locator": "Letter 2",
+          "translator": "Richard Mott Gummere",
+          "source_url": "https://www.gutenberg.org/ebooks/8517",
+          "verify": true
+        },
+        {
+          "id": "seneca-04",
+          "philosopher": "Seneca",
+          "text": "To be everywhere is to be nowhere.",
+          "work": "Letters to Lucilius, Letter 7",
+          "locator": "Letter 7",
+          "translator": "Richard Mott Gummere",
+          "source_url": "https://www.gutenberg.org/ebooks/8517",
+          "verify": true
+        },
+        {
+          "id": "seneca-05",
+          "philosopher": "Seneca",
+          "text": "God is near you, he is with you, he is within you.",
+          "work": "Letters to Lucilius, Letter 41",
+          "locator": "Letter 41",
+          "translator": "Richard Mott Gummere",
+          "source_url": "https://www.gutenberg.org/ebooks/8517",
+          "verify": true
+        },
+        {
+          "id": "seneca-06",
+          "philosopher": "Seneca",
+          "text": "He suffers more than necessary, who suffers before it is necessary.",
+          "work": "Letters to Lucilius, Letter 98",
+          "locator": "Letter 98",
+          "translator": "Richard Mott Gummere",
+          "source_url": "https://www.gutenberg.org/ebooks/25894",
+          "verify": true
+        },
+        {
+          "id": "seneca-07",
+          "philosopher": "Seneca",
+          "text": "Begin at once to live, and count each separate day as a separate life.",
+          "work": "Letters to Lucilius, Letter 101",
+          "locator": "Letter 101",
+          "translator": "Richard Mott Gummere",
+          "source_url": "https://www.gutenberg.org/ebooks/25894",
+          "verify": true
+        }
+      ]
+    },
+    {
+      "id": "marcus",
+      "name": "Marcus Aurelius",
+      "translator": "George Long",
+      "quotes": [
+        {
+          "id": "marcus-01",
+          "philosopher": "Marcus Aurelius",
+          "text": "If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgment about it.",
+          "work": "Meditations, Book IV",
+          "locator": "Book IV, 7",
+          "translator": "George Long",
+          "source_url": "https://www.gutenberg.org/ebooks/2680"
+        },
+        {
+          "id": "marcus-02",
+          "philosopher": "Marcus Aurelius",
+          "text": "Since it is possible that thou mayest depart from this life this very moment, regulate every act and thought accordingly.",
+          "work": "Meditations, Book II",
+          "locator": "Book II, 11",
+          "translator": "George Long",
+          "source_url": "https://www.gutenberg.org/ebooks/2680",
+          "verify": true
+        },
+        {
+          "id": "marcus-03",
+          "philosopher": "Marcus Aurelius",
+          "text": "The universe is change; life is opinion.",
+          "work": "Meditations, Book IV",
+          "locator": "Book IV, 3",
+          "translator": "George Long",
+          "source_url": "https://www.gutenberg.org/ebooks/2680",
+          "verify": true
+        },
+        {
+          "id": "marcus-04",
+          "philosopher": "Marcus Aurelius",
+          "text": "No longer talk at all about what a good man should be, but be such.",
+          "work": "Meditations, Book X",
+          "locator": "Book X, 16",
+          "translator": "George Long",
+          "source_url": "https://www.gutenberg.org/ebooks/2680",
+          "verify": true
+        },
+        {
+          "id": "marcus-05",
+          "philosopher": "Marcus Aurelius",
+          "text": "The best way of avenging thyself is not to become like the wrongdoer.",
+          "work": "Meditations, Book VI",
+          "locator": "Book VI, 6",
+          "translator": "George Long",
+          "source_url": "https://www.gutenberg.org/ebooks/2680",
+          "verify": true
+        },
+        {
+          "id": "marcus-06",
+          "philosopher": "Marcus Aurelius",
+          "text": "Do not act as if thou wert going to live ten thousand years. Death hangs over thee.",
+          "work": "Meditations, Book IV",
+          "locator": "Book IV, 17",
+          "translator": "George Long",
+          "source_url": "https://www.gutenberg.org/ebooks/2680",
+          "verify": true
+        },
+        {
+          "id": "marcus-07",
+          "philosopher": "Marcus Aurelius",
+          "text": "Take away thy opinion, and then there is taken away the complaint, 'I have been harmed.'",
+          "work": "Meditations, Book VII",
+          "locator": "Book VII, 16",
+          "translator": "George Long",
+          "source_url": "https://www.gutenberg.org/ebooks/2680",
+          "verify": true
+        }
+      ]
+    },
+    {
+      "id": "epictetus",
+      "name": "Epictetus",
+      "translator": "Thomas Wentworth Higginson",
+      "quotes": [
+        {
+          "id": "epictetus-01",
+          "philosopher": "Epictetus",
+          "text": "Men are disturbed not by things, but by the views which they take of things.",
+          "work": "The Enchiridion, V",
+          "locator": "Chapter 5",
+          "translator": "Thomas Wentworth Higginson",
+          "source_url": "https://www.gutenberg.org/ebooks/4510"
+        },
+        {
+          "id": "epictetus-02",
+          "philosopher": "Epictetus",
+          "text": "Some things are in our control, and others not.",
+          "work": "The Enchiridion, I",
+          "locator": "Chapter 1",
+          "translator": "Thomas Wentworth Higginson",
+          "source_url": "https://www.gutenberg.org/ebooks/4510",
+          "verify": true
+        },
+        {
+          "id": "epictetus-03",
+          "philosopher": "Epictetus",
+          "text": "Such as are your habitual thoughts, such also will be the character of your mind; for the soul is dyed by the thoughts.",
+          "work": "The Enchiridion, II",
+          "locator": "Chapter 2",
+          "translator": "Thomas Wentworth Higginson",
+          "source_url": "https://www.gutenberg.org/ebooks/4510",
+          "verify": true
+        },
+        {
+          "id": "epictetus-04",
+          "philosopher": "Epictetus",
+          "text": "Seek not that the things which happen should happen as you wish; but wish the things which happen to be as they are, and you will have a tranquil flow of life.",
+          "work": "The Enchiridion, VIII",
+          "locator": "Chapter 8",
+          "translator": "Thomas Wentworth Higginson",
+          "source_url": "https://www.gutenberg.org/ebooks/4510",
+          "verify": true
+        },
+        {
+          "id": "epictetus-05",
+          "philosopher": "Epictetus",
+          "text": "Lameness is a hindrance to the leg, but not to the will.",
+          "work": "The Enchiridion, IX",
+          "locator": "Chapter 9",
+          "translator": "Thomas Wentworth Higginson",
+          "source_url": "https://www.gutenberg.org/ebooks/4510",
+          "verify": true
+        },
+        {
+          "id": "epictetus-06",
+          "philosopher": "Epictetus",
+          "text": "Remember that you are an actor in a drama, of such a kind as the author pleases to make it.",
+          "work": "The Enchiridion, XVII",
+          "locator": "Chapter 17",
+          "translator": "Thomas Wentworth Higginson",
+          "source_url": "https://www.gutenberg.org/ebooks/4510",
+          "verify": true
+        },
+        {
+          "id": "epictetus-07",
+          "philosopher": "Epictetus",
+          "text": "Everything has two handles, one by which it may be borne, the other not.",
+          "work": "The Enchiridion, XLIII",
+          "locator": "Chapter 43",
+          "translator": "Thomas Wentworth Higginson",
+          "source_url": "https://www.gutenberg.org/ebooks/4510",
+          "verify": true
+        }
+      ]
+    },
+    {
+      "id": "schopenhauer",
+      "name": "Schopenhauer",
+      "translator": "T. Bailey Saunders",
+      "quotes": [
+        {
+          "id": "schopenhauer-01",
+          "philosopher": "Schopenhauer",
+          "text": "Life swings like a pendulum backward and forward between pain and boredom.",
+          "work": "Essays of Schopenhauer: On the Sufferings of the World",
+          "locator": "On the Sufferings of the World",
+          "translator": "T. Bailey Saunders",
+          "source_url": "https://www.gutenberg.org/ebooks/10715"
+        },
+        {
+          "id": "schopenhauer-02",
+          "philosopher": "Schopenhauer",
+          "text": "We can regard our life as a uselessly disturbing episode in the blissful repose of nothingness.",
+          "work": "Essays of Schopenhauer: On the Sufferings of the World",
+          "locator": "On the Sufferings of the World",
+          "translator": "T. Bailey Saunders",
+          "source_url": "https://www.gutenberg.org/ebooks/10715",
+          "verify": true
+        },
+        {
+          "id": "schopenhauer-03",
+          "philosopher": "Schopenhauer",
+          "text": "Every man takes the limits of his own field of vision for the limits of the world.",
+          "work": "Essays of Schopenhauer: The Art of Controversy",
+          "locator": "The Art of Controversy",
+          "translator": "T. Bailey Saunders",
+          "source_url": "https://www.gutenberg.org/ebooks/10715",
+          "verify": true
+        },
+        {
+          "id": "schopenhauer-04",
+          "philosopher": "Schopenhauer",
+          "text": "Buying books would be a good thing if one could also buy the time to read them in.",
+          "work": "Essays of Schopenhauer: On Books and Reading",
+          "locator": "On Books and Reading",
+          "translator": "T. Bailey Saunders",
+          "source_url": "https://www.gutenberg.org/ebooks/10715",
+          "verify": true
+        },
+        {
+          "id": "schopenhauer-05",
+          "philosopher": "Schopenhauer",
+          "text": "Talent hits a target no one else can hit; genius hits a target no one else can see.",
+          "work": "The Art of Literature",
+          "locator": "The Art of Literature",
+          "translator": "T. Bailey Saunders",
+          "source_url": "https://www.gutenberg.org/ebooks/10715",
+          "verify": true
+        },
+        {
+          "id": "schopenhauer-06",
+          "philosopher": "Schopenhauer",
+          "text": "A man can be himself only so long as he is alone; and if he does not love solitude, he will not love freedom; for it is only when he is alone that he is really free.",
+          "work": "Essays of Schopenhauer: Counsels and Maxims",
+          "locator": "Counsels and Maxims",
+          "translator": "T. Bailey Saunders",
+          "source_url": "https://www.gutenberg.org/ebooks/10715",
+          "verify": true
+        },
+        {
+          "id": "schopenhauer-07",
+          "philosopher": "Schopenhauer",
+          "text": "We forfeit three-fourths of ourselves in order to be like other people.",
+          "work": "Essays of Schopenhauer: Counsels and Maxims",
+          "locator": "Counsels and Maxims",
+          "translator": "T. Bailey Saunders",
+          "source_url": "https://www.gutenberg.org/ebooks/10715",
+          "verify": true
+        }
+      ]
+    },
+    {
+      "id": "buddha",
+      "name": "Buddha",
+      "translator": "F. Max Müller",
+      "quotes": [
+        {
+          "id": "buddha-01",
+          "philosopher": "Buddha",
+          "text": "All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts.",
+          "work": "The Dhammapada, Verse 1",
+          "locator": "Verse 1",
+          "translator": "F. Max Müller",
+          "source_url": "https://www.gutenberg.org/ebooks/2018"
+        },
+        {
+          "id": "buddha-02",
+          "philosopher": "Buddha",
+          "text": "If a man speaks or acts with an evil thought, pain follows him, as the wheel follows the foot of the ox that draws the carriage.",
+          "work": "The Dhammapada, Verse 1",
+          "locator": "Verse 1",
+          "translator": "F. Max Müller",
+          "source_url": "https://www.gutenberg.org/ebooks/2018",
+          "verify": true
+        },
+        {
+          "id": "buddha-03",
+          "philosopher": "Buddha",
+          "text": "For hatred does not cease by hatred at any time: hatred ceases by love; this is an old rule.",
+          "work": "The Dhammapada, Verse 5",
+          "locator": "Verse 5",
+          "translator": "F. Max Müller",
+          "source_url": "https://www.gutenberg.org/ebooks/2018"
+        },
+        {
+          "id": "buddha-04",
+          "philosopher": "Buddha",
+          "text": "The fool who knows his foolishness, is wise at least so far; but a fool who thinks himself wise, is called a fool indeed.",
+          "work": "The Dhammapada, Verse 63",
+          "locator": "Verse 63",
+          "translator": "F. Max Müller",
+          "source_url": "https://www.gutenberg.org/ebooks/2018",
+          "verify": true
+        },
+        {
+          "id": "buddha-05",
+          "philosopher": "Buddha",
+          "text": "Irrigators lead the waters; fletchers bend the arrow; carpenters bend wood; the wise control themselves.",
+          "work": "The Dhammapada, Verse 80",
+          "locator": "Verse 80",
+          "translator": "F. Max Müller",
+          "source_url": "https://www.gutenberg.org/ebooks/2018",
+          "verify": true
+        },
+        {
+          "id": "buddha-06",
+          "philosopher": "Buddha",
+          "text": "Health is the greatest of gifts, contentment the greatest of riches, trust the best of relations, Nirvana the greatest happiness.",
+          "work": "The Dhammapada, Verse 204",
+          "locator": "Verse 204",
+          "translator": "F. Max Müller",
+          "source_url": "https://www.gutenberg.org/ebooks/2018",
+          "verify": true
+        },
+        {
+          "id": "buddha-07",
+          "philosopher": "Buddha",
+          "text": "You yourself must strive; the Buddhas only point the way.",
+          "work": "The Dhammapada, Verse 276",
+          "locator": "Verse 276",
+          "translator": "F. Max Müller",
+          "source_url": "https://www.gutenberg.org/ebooks/2018",
+          "verify": true
+        }
+      ]
+    }
+  ]
+}

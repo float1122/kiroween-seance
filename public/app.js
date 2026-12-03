@@ -10,7 +10,7 @@ const ROSTER = {
   seneca: {
     name: "Seneca",
     demoAnswer: "You fear a thing that has not yet arrived, and so you meet it twice: once in imagination, once in life. Draw the worry into the light, look at its true size, and it will shrink.",
-    quote: { id: "seneca-01", work: "Letters to Lucilius, Letter 13", translator: "Richard Mott Gummere", source_url: "https://www.gutenberg.org/ebooks/25894",
+    quote: { id: "seneca-01", work: "Letters to Lucilius, Letter 13", translator: "Richard Mott Gummere", source_url: "https://www.gutenberg.org/ebooks/8517",
       text: "There are more things, Lucilius, likely to frighten us than there are to crush us; we suffer more often in imagination than in reality." },
   },
   marcus: {
@@ -22,7 +22,7 @@ const ROSTER = {
   epictetus: {
     name: "Epictetus",
     demoAnswer: "I was a slave, and I learned that freedom lives in the will, not in circumstances. Ask of each trouble: is this within my power, or is it not? Then tend only the garden that is yours.",
-    quote: { id: "epictetus-01", work: "Enchiridion, V", translator: "Thomas Wentworth Higginson", source_url: "https://www.gutenberg.org/ebooks/4510",
+    quote: { id: "epictetus-01", work: "The Enchiridion, V", translator: "Thomas Wentworth Higginson", source_url: "https://www.gutenberg.org/ebooks/4510",
       text: "Men are disturbed not by things, but by the views which they take of things." },
   },
   schopenhauer: {
