@@ -18,14 +18,22 @@ Checklist for implementing the spec. Requirement ids refer to
 
 ## 3. Serverless function
 
-- [ ] 3.1 Implement `POST /api/seance`: input validation (≤200 chars, non-empty). (AC-1.2)
-- [ ] 3.2 Server-side random selection of 3 of 5 philosophers. (REQ-2, AC-2.1)
-- [ ] 3.3 Sequential LLM calls: philosopher 1 gets the worry; philosophers 2–3 also get prior answers and must open by reacting to the previous philosopher. (REQ-3, AC-3.1, AC-3.2)
-- [ ] 3.4 Prompt contract per design.md: strict JSON output, `quote_id` restricted to the philosopher's table entries. (REQ-4, AC-4.1)
-- [ ] 3.5 Validate returned `quote_id`; retry once, then fail soft with a fallback line. (AC-4.2)
-- [ ] 3.6 Assemble response with quote text/work/source_url resolved from `quotes.json` server-side. (AC-4.3)
-- [ ] 3.7 LLM key read from server env only; no key in client bundle or logs. (design/Security)
-- [ ] 3.8 Daily cap: day-keyed (KST) counter, +3 per séance, `DAILY_CAP` env var, 429 with `{"reason":"cap"}` when exceeded. (REQ-6, AC-6.1, AC-6.3)
+- [x] 3.1 Implement `POST /api/seance`: input validation (≤200 chars, non-empty). (AC-1.2)
+      — `functions/api/seance.js` (Pages Function, `onRequestPost`); non-string/empty/oversized/`bad_body` all 400; `onRequest` returns 405 for other methods. Covered in `tests/seance.test.mjs`.
+- [x] 3.2 Server-side random selection of 3 of 5 philosophers. (REQ-2, AC-2.1)
+      — Fisher–Yates shuffle of the fixed roster in `pickThree()`, so order is authoritative server-side.
+- [x] 3.3 Sequential LLM calls: philosopher 1 gets the worry; philosophers 2–3 also get prior answers and must open by reacting to the previous philosopher. (REQ-3, AC-3.1, AC-3.2)
+      — One `askPhilosopher()` per pick in order; prompts for slots 2–3 embed all prior answers plus a rule to open reacting to the previous speaker; `replies_to` set to the previous philosopher's name.
+- [x] 3.4 Prompt contract per design.md: strict JSON output, `quote_id` restricted to the philosopher's table entries. (REQ-4, AC-4.1)
+      — Prompt lists only that philosopher's `id — "text"` entries, demands strict JSON `{"answer","quote_id"}`; Gemini called with `responseMimeType: "application/json"`.
+- [x] 3.5 Validate returned `quote_id`; retry once, then fail soft with a fallback line. (AC-4.2)
+      — `allowed` set per philosopher; one retry on invalid id/malformed JSON; else fallback answer "The spirits are silent for now; the candle burns on." + the philosopher's first quote. Self-harm worries bypass the LLM for gentle crisis answers.
+- [x] 3.6 Assemble response with quote text/work/source_url resolved from `quotes.json` server-side. (AC-4.3)
+      — `toAnswerCard()` resolves every quote field from the imported table; model output never reaches the browser as quote text.
+- [x] 3.7 LLM key read from server env only; no key in client bundle or logs. (design/Security)
+      — Key from `env.GEMINI_API_KEY` (falls back to `SEANCE_LLM_KEY`); missing key → 503 `{"reason":"unconfigured"}`; key only ever sent as the `x-goog-api-key` header, never logged or echoed (tested).
+- [x] 3.8 Daily cap: day-keyed (KST) counter, +3 per séance, `DAILY_CAP` env var, 429 with `{"reason":"cap"}` when exceeded. (REQ-6, AC-6.1, AC-6.3)
+      — `SEANCE_KV` key `cap:YYYY-MM-DD` (UTC+9), `+3` before the LLM calls, `expirationTtl` 2 days; missing binding treated as no counter. `wrangler.toml` + `.dev.vars.example` added; 429/accumulation tested.
 
 ## 4. Frontend séance flow
 

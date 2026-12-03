@@ -1,0 +1,14 @@
+# Cloudflare Pages configuration for the Philosophers' Séance.
+name = "kiroween-seance"
+pages_build_output_dir = "public"
+compatibility_date = "2026-11-01"
+
+# Global daily-cap counter (create with: wrangler kv namespace create SEANCE_KV).
+[[kv_namespaces]]
+binding = "SEANCE_KV"
+id = "4a3b9de8f81e48e3ba74fdb0daad3039"
+
+# GEMINI_API_KEY is a secret — set it with `wrangler pages secret put GEMINI_API_KEY`
+# or in the Pages dashboard, never in this file.
+[vars]
+DAILY_CAP = "60"
