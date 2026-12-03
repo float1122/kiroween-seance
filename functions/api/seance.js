@@ -149,8 +149,9 @@ function extractJson(text) {
   }
 }
 
-/* Gemini returns short-lived 503/429s under load; those are not billed, so they are retried
- * here with backoff and do not count toward the per-séance call budget. */
+/* Gemini returns short-lived 503 "overloaded" errors under load; they are rejected before any
+ * generation (not billed), so only 503 is retried here, at most twice, outside the call budget.
+ * 429 (quota) and other errors are not retried. */
 const TRANSIENT_BACKOFF_MS = [1000, 2500];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -159,7 +160,7 @@ async function callGemini(env, apiKey, prompt) {
     try {
       return await callGeminiOnce(env, apiKey, prompt);
     } catch (e) {
-      const transient = /^gemini_http_(429|5\d\d)$/.test(e?.message || "");
+      const transient = /^gemini_http_503$/.test(e?.message || "");
       if (!transient || i >= TRANSIENT_BACKOFF_MS.length) throw e;
       await sleep(TRANSIENT_BACKOFF_MS[i]);
     }
