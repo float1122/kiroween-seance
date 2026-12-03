@@ -14,7 +14,7 @@ Checklist for implementing the spec. Requirement ids refer to
 - [x] 2.2 Verify every quote verbatim against a public-domain English translation on Project Gutenberg; fill translator and source_url for all entries. (AC-4.4)
       — 34/34 verbatim against the cited editions (`scripts/verify_quotes.py`). Wrong ebook ids fixed, paraphrases replaced with the edition's wording, 3 unfound lines dropped, 2 Schopenhauer lines added from Saunders. See `data/README.md`.
 - [x] 2.3 Validate the JSON parses and every `quote_id` is unique. (AC-4.1)
-      — Braces balanced (41/41: root + 5 philosophers + 35 quotes); full-file read; 35 unique ids confirmed by grep (7 per philosopher, `{id}-01`…`-07`).
+      — 34 unique ids after verification (6–8 per philosopher); `scripts/verify_quotes.py` also parses the file.
 
 ## 3. Serverless function
 
@@ -32,8 +32,8 @@ Checklist for implementing the spec. Requirement ids refer to
       — `toAnswerCard()` resolves every quote field from the imported table; model output never reaches the browser as quote text.
 - [x] 3.7 LLM key read from server env only; no key in client bundle or logs. (design/Security)
       — Key from `env.GEMINI_API_KEY` (falls back to `SEANCE_LLM_KEY`); missing key → 503 `{"reason":"unconfigured"}`; key only ever sent as the `x-goog-api-key` header, never logged or echoed (tested).
-- [x] 3.8 Daily cap: day-keyed (KST) counter, +3 per séance, `DAILY_CAP` env var, 429 with `{"reason":"cap"}` when exceeded. (REQ-6, AC-6.1, AC-6.3)
-      — `SEANCE_KV` key `cap:YYYY-MM-DD` (UTC+9), `+3` before the LLM calls, `expirationTtl` 2 days; missing binding treated as no counter. `wrangler.toml` + `.dev.vars.example` added; 429/accumulation tested.
+- [x] 3.8 Daily cap: day-keyed (KST) counter, +6 per séance (worst-case model calls; was +3, changed after security review so retries are counted), `DAILY_CAP` env var, 429 with `{"reason":"cap"}` when exceeded. (REQ-6, AC-6.1, AC-6.3)
+      — `SEANCE_KV` key `cap:YYYY-MM-DD` (UTC+9), `+6` before the LLM calls, unreadable counter fails closed (429), `expirationTtl` 2 days; missing binding treated as no counter. `wrangler.toml` + `.dev.vars.example` added; 429/accumulation tested.
 
 ## 4. Frontend séance flow
 

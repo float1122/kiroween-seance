@@ -68,7 +68,7 @@ The quote text rendered in the page comes from `quotes.json` by id, never from t
 ## Cap handling
 
 - `DAILY_CAP` environment variable (integer, default conservative).
-- A server-side counter keyed by calendar day (KST) with a fixed reset time; on Cloudflare, a Workers KV or Durable Object entry `count:{YYYY-MM-DD}`; increment by 3 per séance before calling the LLM.
+- A server-side counter keyed by calendar day (KST) with a fixed reset time; on Cloudflare, a Workers KV or Durable Object entry `count:{YYYY-MM-DD}`; reserve 6 per séance (3 philosophers × up to 2 model calls) before calling the LLM; if the counter cannot be read, refuse.
 - If `count + 3 > DAILY_CAP`, return 429 immediately with `{"reason": "cap"}`. The page then shows "The spirits rest. Come back tomorrow." plus the demo-video link.
 - No per-visitor rate limiting, to keep zero personal data; the cap is global.
 
@@ -87,6 +87,6 @@ The quote text rendered in the page comes from `quotes.json` by id, never from t
 
 ## Security
 
-- LLM key only in server env (`SEANCE_LLM_KEY`), never in client code or logs.
+- LLM key only in server env (`GEMINI_API_KEY`), never in client code or logs.
 - Worry text is passed to the LLM as data; the prompt template is fixed server-side.
 - Only one route (`/api/seance`) is exposed; static assets are read-only.

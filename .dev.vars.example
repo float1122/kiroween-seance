@@ -2,4 +2,4 @@
 # The real key must never be committed or logged; production sets it via
 # `wrangler pages secret put GEMINI_API_KEY` or the Pages dashboard.
 GEMINI_API_KEY=
-DAILY_CAP=60
+DAILY_CAP=120

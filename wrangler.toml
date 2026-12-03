@@ -11,4 +11,4 @@ id = "4a3b9de8f81e48e3ba74fdb0daad3039"
 # GEMINI_API_KEY is a secret — set it with `wrangler pages secret put GEMINI_API_KEY`
 # or in the Pages dashboard, never in this file.
 [vars]
-DAILY_CAP = "60"
+DAILY_CAP = "120"

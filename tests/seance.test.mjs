@@ -206,24 +206,24 @@ test("POST /api/seance: invalid then valid quote_id -> retry succeeds", async (t
   }
 });
 
-test("POST /api/seance: daily cap — +3 per seance, 429 when exceeded", async (t) => {
+test("POST /api/seance: daily cap — +6 slots per seance (worst-case model calls), 429 when exceeded", async (t) => {
   const fetchMock = installFetch(cooperativeFetch("A word from the other side."));
   t.after(() => fetchMock.restore());
 
   const kv = mockKV();
-  const env = makeEnv({ DAILY_CAP: "5", SEANCE_KV: kv });
+  const env = makeEnv({ DAILY_CAP: "11", SEANCE_KV: kv });
 
   const first = await onRequestPost({ request: postRequest("I worry about time."), env });
-  assert.equal(first.status, 200, "first seance allowed (count 0 + 3 <= 5)");
+  assert.equal(first.status, 200, "first seance allowed (count 0 + 6 <= 11)");
   const dayKey = "cap:" + kstDate();
-  assert.equal(kv.store.get(dayKey), "3", "counter +3");
+  assert.equal(kv.store.get(dayKey), "6", "counter +6");
   assert.ok(
     kv.puts.some((p) => p.key === dayKey && p.opts && p.opts.expirationTtl === 172800),
     "2-day expirationTtl"
   );
 
   const second = await onRequestPost({ request: postRequest("Another worry."), env });
-  assert.equal(second.status, 429, "count 3 + 3 > 5");
+  assert.equal(second.status, 429, "count 6 + 6 > 11");
   assert.equal((await second.json()).reason, "cap");
   assert.equal(fetchMock.calls.length, 3, "no LLM calls for the capped request");
 });
@@ -238,6 +238,18 @@ test("POST /api/seance: cap already exceeded -> immediate 429", async (t) => {
   const res = await onRequestPost({ request: postRequest("A worry."), env });
   assert.equal(res.status, 429);
   assert.equal((await res.json()).reason, "cap");
+  assert.equal(fetchMock.calls.length, 0);
+});
+
+test("POST /api/seance: unreadable cap counter fails closed", async (t) => {
+  const fetchMock = installFetch(() => {
+    throw new Error("no LLM call when the counter cannot be read");
+  });
+  t.after(() => fetchMock.restore());
+
+  const kv = { get: async () => { throw new Error("kv down"); }, put: async () => {} };
+  const res = await onRequestPost({ request: postRequest("A worry."), env: makeEnv({ SEANCE_KV: kv }) });
+  assert.equal(res.status, 429);
   assert.equal(fetchMock.calls.length, 0);
 });
 

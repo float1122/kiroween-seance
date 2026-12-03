@@ -12,6 +12,8 @@ const ROSTER_IDS = TABLE.map((p) => p.id);
 const MAX_WORRY = 200;
 const FALLBACK_ANSWER = "The spirits are silent for now; the candle burns on.";
 const LLM_TIMEOUT_MS = 25000;
+/* Worst case per séance: 3 philosophers x (1 call + 1 retry). The cap counts model calls, not séances. */
+const SLOTS_PER_SEANCE = 6;
 
 /* Personas are written fresh for this project (product.md: no employer prompts). */
 const PERSONAS = {
@@ -74,11 +76,12 @@ function kstDate(now = new Date()) {
 
 function dailyCap(env) {
   const n = parseInt(env.DAILY_CAP, 10);
-  return Number.isFinite(n) && n > 0 ? n : 60;
+  return Number.isFinite(n) && n > 0 ? n : 120;
 }
 
-/* Consume 3 cap slots. A missing binding means "no counter" — the séance
- * still runs (maintainer's choice for local dev / fallback). */
+/* Reserve SLOTS_PER_SEANCE cap slots. A missing binding means "no counter" (local dev only);
+ * a counter that exists but cannot be read fails closed. KV is read-then-write, so a burst of
+ * concurrent requests can overshoot the cap slightly (known limit; a Durable Object would fix it). */
 async function takeCapSlots(env, cap) {
   const kv = env.SEANCE_KV;
   if (!kv || typeof kv.get !== "function" || typeof kv.put !== "function") {
@@ -89,11 +92,11 @@ async function takeCapSlots(env, cap) {
   try {
     used = parseInt((await kv.get(key)) || "0", 10) || 0;
   } catch {
-    used = 0;
+    return false;
   }
-  if (used + 3 > cap) return false;
+  if (used + SLOTS_PER_SEANCE > cap) return false;
   try {
-    await kv.put(key, String(used + 3), { expirationTtl: 2 * 24 * 60 * 60 });
+    await kv.put(key, String(used + SLOTS_PER_SEANCE), { expirationTtl: 2 * 24 * 60 * 60 });
   } catch {
     /* counter write failed: let the séance through rather than dead-end */
   }

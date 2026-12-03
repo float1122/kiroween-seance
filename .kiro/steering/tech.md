@@ -13,7 +13,7 @@
 
 ## LLM
 
-- Model and key are chosen by the maintainer; the key lives only in the server environment (`SEANCE_LLM_KEY`), never in client code or logs.
+- Model and key are chosen by the maintainer; the key lives only in the server environment (`GEMINI_API_KEY`), never in client code or logs.
 - One call per philosopher, sequential, so later philosophers can see earlier answers.
 - The function validates the returned `quote_id` against `quotes.json`; the page renders the quote from the table, not from model output.
 
