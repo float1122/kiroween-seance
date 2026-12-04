@@ -321,7 +321,9 @@ async function fetchSeance(worry) {
   const data = await res.json();
   if (!data || !Array.isArray(data.answers) || data.answers.length !== 3) throw new Error("malformed");
   const shareId = typeof data.share_id === "string" && /^[A-Za-z0-9_-]{10}$/.test(data.share_id) ? data.share_id : null;
-  return { source: "api", answers: data.answers, shareId };
+  // Kept in memory only (never storage or the URL): it alone lets this visitor ask another philosopher.
+  const ownerToken = shareId && typeof data.owner_token === "string" && /^[A-Za-z0-9_-]{22}$/.test(data.owner_token) ? data.owner_token : null;
+  return { source: "api", answers: data.answers, shareId, ownerToken };
 }
 
 /* Local rehearsal: 3 of 5, sequenced, real quotes, reactive openers. */
@@ -492,7 +494,7 @@ async function startSeance(worry) {
 
 /* ---------- After a séance: share, save image, ask another ---------- */
 
-const current = { worry: "", answers: [], shareId: null };
+const current = { worry: "", answers: [], shareId: null, ownerToken: null };
 
 function actionButton(label) {
   const b = document.createElement("button");
@@ -529,8 +531,9 @@ function showActions(worry, payload) {
   current.worry = worry;
   current.answers = answers.slice();
   current.shareId = payload.source === "api" ? payload.shareId || null : null;
+  current.ownerToken = current.shareId ? payload.ownerToken || null : null;
   actions.share.hidden = !current.shareId;
-  actions.more.hidden = !current.shareId || current.answers.length >= Object.keys(ROSTER).length;
+  actions.more.hidden = !current.ownerToken || current.answers.length >= Object.keys(ROSTER).length;
   actions.share.disabled = actions.save.disabled = actions.more.disabled = false;
   actions.note.textContent = "";
   actions.box.hidden = false;
@@ -582,7 +585,7 @@ async function shareSeance() {
 }
 
 async function askAnother() {
-  if (!current.shareId) return;
+  if (!current.shareId || !current.ownerToken) return;
   actions.more.disabled = true;
   actions.share.disabled = true; // no share while a new answer is being written
   els.button.disabled = true;
@@ -593,7 +596,7 @@ async function askAnother() {
     const res = await fetch("/api/more", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: current.shareId }),
+      body: JSON.stringify({ id: current.shareId, owner_token: current.ownerToken }),
     });
     if (res.status === 429) {
       setWaiting(false);
@@ -605,7 +608,7 @@ async function askAnother() {
       actions.more.disabled = false;
       return;
     }
-    if (res.status === 404) {
+    if (res.status === 404 || res.status === 403) {
       setWaiting(false);
       els.status.textContent = "";
       showFaded(actions.more);

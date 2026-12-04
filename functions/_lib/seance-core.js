@@ -239,6 +239,37 @@ function randomBelow(n) {
   }
 }
 
+/* ---------- owner token: only the séance's own visitor may ask for more ---------- */
+
+/* 16 random bytes, base64url without padding = 22 chars. */
+export const OWNER_TOKEN_RE = /^[A-Za-z0-9_-]{22}$/;
+
+export function newOwnerToken() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+/* SHA-256 of a string, lowercase hex. Only this hash is stored, never the raw token. */
+export async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/* Constant-time check of a presented token against the stored hash (byte-wise XOR over equal-length hex). */
+export async function ownerTokenMatches(token, storedHash) {
+  if (typeof storedHash !== "string" || storedHash.length !== 64) return false;
+  const given = await sha256Hex(token);
+  let diff = 0;
+  for (let i = 0; i < 64; i++) diff |= given.charCodeAt(i) ^ storedHash.charCodeAt(i);
+  return diff === 0;
+}
+
+/* The public share:<id> record must never carry ownerHash. */
+export function withoutOwner(record) {
+  const { ownerHash, ...rest } = record;
+  return rest;
+}
+
 export function hasKV(env) {
   const kv = env?.SEANCE_KV;
   return !!kv && typeof kv.get === "function" && typeof kv.put === "function";

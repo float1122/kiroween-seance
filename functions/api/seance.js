@@ -1,5 +1,5 @@
 /* /api/seance — the séance itself (Cloudflare Pages Function).
- * One route: POST { worry, lang? } -> { answers: [3], share_id? }.
+ * One route: POST { worry, lang? } -> { answers: [3], share_id?, owner_token? }.
  * The model may only pick a quote_id from data/quotes.json; all quote
  * text/work/translator/source_url are resolved from that table server-side.
  */
@@ -11,7 +11,9 @@ import {
   dailyCap,
   hasKV,
   jsonResponse,
+  newOwnerToken,
   newShareId,
+  sha256Hex,
   takeCapSlots,
   toAnswerCard,
 } from "../_lib/seance-core.js";
@@ -119,21 +121,24 @@ export async function onRequestPost({ request, env }) {
     answers.push(toAnswerCard(p, result, BY_ID.get(picks[i - 1]), lang));
   }
 
-  const shareId = await keepForSharing(env, { worry, lang, answers });
-  return jsonResponse(200, shareId ? { answers, share_id: shareId } : { answers });
+  const kept = await keepForSharing(env, { worry, lang, answers });
+  return jsonResponse(200, kept ? { answers, share_id: kept.id, owner_token: kept.owner } : { answers });
 }
 
-/* Keep a real séance for an hour so it can be shared or extended. Never fails the séance. */
+/* Keep a real séance for an hour so it can be shared or extended. Never fails the séance.
+ * The owner token goes back to the visitor only; pending keeps just its SHA-256. */
 async function keepForSharing(env, { worry, lang, answers }) {
   if (!hasKV(env)) return null;
   const id = newShareId();
   try {
+    const owner = newOwnerToken();
+    const ownerHash = await sha256Hex(owner);
     await env.SEANCE_KV.put(
       "share-pending:" + id,
-      JSON.stringify({ worry, lang, answers, created: Date.now() }),
+      JSON.stringify({ worry, lang, answers, created: Date.now(), ownerHash }),
       { expirationTtl: PENDING_TTL }
     );
-    return id;
+    return { id, owner };
   } catch {
     return null;
   }

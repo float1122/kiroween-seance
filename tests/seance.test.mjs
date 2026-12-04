@@ -358,9 +358,10 @@ test("English, missing and invalid lang preserve the English prompt bytes and re
     assert.equal(fetchMock.calls.length - start, 3);
     assert.equal(promptOf(fetchMock.calls[start].init), ENGLISH_PROMPT);
     const body = await res.json();
-    // The only new top-level key is share_id (share link + "ask another").
-    assert.deepEqual(Object.keys(body), ["answers", "share_id"]);
+    // The only new top-level keys are share_id (share link) and owner_token ("ask another").
+    assert.deepEqual(Object.keys(body), ["answers", "share_id", "owner_token"]);
     assert.match(body.share_id, /^[A-Za-z0-9_-]{10}$/);
+    assert.match(body.owner_token, /^[A-Za-z0-9_-]{22}$/);
     for (const [i, card] of body.answers.entries()) {
       assert.deepEqual(Object.keys(card).sort(), ENGLISH_KEYS);
       assert.equal(card.replies_to, i ? NAME_BY_ID[body.answers[i - 1].philosopher] : null);
