@@ -311,3 +311,156 @@ test("non-POST methods -> 405", async () => {
   const body = await res.json();
   assert.equal(body.reason, "method_not_allowed");
 });
+
+/* Captured from the English fetch request before localization. */
+const ENGLISH_PROMPT = `You are the long-dead philosopher Seneca, speaking through a candlelit séance.
+Persona: Seneca, Roman Stoic and tutor of emperors, writing warm, practical letters to Lucilius; you speak plainly, with a touch of theatre, about time, fear, and death.
+
+A living visitor whispers this worry:
+“Will I waste this day?”
+
+You are the first to speak; no one has answered yet.
+
+Rules for your reply:
+- 2 to 4 sentences, in English, in your own voice: eerie but kind, never mocking, never grim.
+- Give no medical, legal, or crisis advice; philosophy only.
+- Finish by choosing exactly one line from your own works below, and set quote_id to its id.
+- Do not repeat or paraphrase that line inside your answer; it is shown separately beneath your words.
+- Output strict JSON only, no markdown: {"answer": "...", "quote_id": "..."}
+
+The only permitted quote_id values:
+seneca-01 — “There are more things, Lucilius, likely to frighten us than there are to crush us; we suffer more often in imagination than in reality.”
+seneca-02 — “While we are postponing, life speeds by.”
+seneca-03 — “It is not the man who has too little, but the man who craves more, that is poor.”
+seneca-04 — “Everywhere means nowhere.”
+seneca-05 — “God is near you, he is with you, he is within you.”
+seneca-06 — “He suffers more than is necessary, who suffers before it is necessary.”
+seneca-07 — “Begin at once to live, and count each separate day as a separate life.”
+
+Respond now with the JSON object.`;
+
+const ENGLISH_KEYS = ["answer", "philosopher", "quote_id", "quote_text", "replies_to", "source_url", "translator", "work"];
+const KOREAN_NAMES = {
+  seneca: "세네카", marcus: "마르쿠스 아우렐리우스", epictetus: "에픽테토스",
+  schopenhauer: "쇼펜하우어", buddha: "붓다",
+};
+
+test("English, missing and invalid lang preserve the English prompt bytes and response schema", async (t) => {
+  t.mock.method(Math, "random", () => 0.99); // Leave the roster in table order for the snapshot.
+  const fetchMock = installFetch(cooperativeFetch("A quiet reply."));
+  t.after(() => fetchMock.restore());
+
+  for (const lang of [undefined, "en", "ko-KR", "KO", " ko", "fr", null, 1, ["ko"]]) {
+    const start = fetchMock.calls.length;
+    const request = rawRequest(JSON.stringify({ worry: "Will I waste this day?", lang }));
+    const res = await onRequestPost({ request, env: makeEnv() });
+    assert.equal(res.status, 200);
+    assert.equal(fetchMock.calls.length - start, 3);
+    assert.equal(promptOf(fetchMock.calls[start].init), ENGLISH_PROMPT);
+    const body = await res.json();
+    assert.deepEqual(Object.keys(body), ["answers"]);
+    for (const [i, card] of body.answers.entries()) {
+      assert.deepEqual(Object.keys(card).sort(), ENGLISH_KEYS);
+      assert.equal(card.replies_to, i ? NAME_BY_ID[body.answers[i - 1].philosopher] : null);
+    }
+  }
+});
+
+test("Korean changes only the language rule, passes prior replies along, and resolves both quotes from the table", async (t) => {
+  t.mock.method(Math, "random", () => 0.99);
+  const lines = ["오늘의 걱정을 들려줘요.", "그 말을 저도 들었어요.", "지금은 잠시 쉬어 가요."];
+  const fetchMock = installFetch((n, url, init) => geminiPick({
+    answer: lines[n - 1], quote_id: firstQuoteIdIn(promptOf(init)),
+    quote_text_ko: "untrusted model text", work_ko: "untrusted model title",
+  }));
+  t.after(() => fetchMock.restore());
+
+  const request = rawRequest(JSON.stringify({ worry: "Will I waste this day?", lang: "ko" }));
+  const res = await onRequestPost({ request, env: makeEnv() });
+  assert.equal(res.status, 200);
+  const { answers } = await res.json();
+  assert.equal(answers.length, 3);
+  assert.equal(fetchMock.calls.length, 3);
+  assert.equal(promptOf(fetchMock.calls[0].init), ENGLISH_PROMPT.replace("in English", "in Korean"));
+  for (const [i, card] of answers.entries()) {
+    const prompt = promptOf(fetchMock.calls[i].init);
+    assert.match(prompt, /in Korean/);
+    for (const previous of lines.slice(0, i)) assert.ok(prompt.includes(previous));
+    assert.equal(card.answer, lines[i]);
+    const q = QUOTE_BY_ID.get(card.quote_id);
+    assert.equal(card.quote_text, q.text);
+    assert.equal(card.quote_text_ko, q.text_ko);
+    assert.equal(card.work_ko, q.work_ko);
+    assert.equal(card.replies_to, i ? KOREAN_NAMES[answers[i - 1].philosopher] : null);
+  }
+});
+
+test("failed Korean replies retain the first quote, its translation and the Korean fallback", async (t) => {
+  const fetchMock = installFetch(() => geminiPick({ quote_id: "unknown" }));
+  t.after(() => fetchMock.restore());
+  const request = rawRequest(JSON.stringify({ worry: "길이 보이지 않아요.", lang: "ko" }));
+  const res = await onRequestPost({ request, env: makeEnv() });
+  assert.equal(res.status, 200);
+  const { answers } = await res.json();
+  assert.equal(fetchMock.calls.length, 6);
+  for (const card of answers) {
+    const q = QUOTES.philosophers.find((p) => p.id === card.philosopher).quotes[0];
+    assert.equal(card.quote_id, q.id);
+    assert.equal(card.quote_text_ko, q.text_ko);
+    assert.equal(card.work_ko, q.work_ko);
+    assert.match(card.answer, /[가-힣]/);
+  }
+});
+
+test("English and Korean crisis signals bypass the model and cap in both languages", async (t) => {
+  const random = t.mock.method(Math, "random", () => 0.99);
+  const fetchMock = installFetch(() => { throw new Error("unexpected model call"); });
+  t.after(() => fetchMock.restore());
+  const kv = mockKV();
+  const env = makeEnv({ SEANCE_KV: kv, DAILY_CAP: "1", GEMINI_API_KEY: undefined });
+  const koreanReplies = new Map();
+  const worries = [
+    "자살 생각이 자꾸 들어요", "자해할까 봐 무서워요", "죽고 싶어요", "죽고싶어",
+    "살기 싫어", "그냥 사라지고 싶어", "목숨을 끊고 싶다", "손목을 긋고 싶어요",
+    "극단적 선택을 생각해요", "삶을 끝내고 싶어요", "뛰어내리고 싶어", "I want to die",
+    "그냥 죽을래요", "살고 싶지 않아요", "손목을 그을까 봐 무서워요",
+  ];
+  for (const [index, worry] of worries.entries()) {
+    // Rotate the first three picks so all five handwritten replies are exercised.
+    random.mock.mockImplementation(() => (index % 3) / 3);
+    for (const lang of ["ko", "en"]) {
+      const request = rawRequest(JSON.stringify({ worry, lang }));
+      const res = await onRequestPost({ request, env });
+      assert.equal(res.status, 200, worry);
+      const { answers } = await res.json();
+      assert.equal(answers.length, 3);
+      for (const [i, card] of answers.entries()) {
+        const prevId = i ? answers[i - 1].philosopher : null;
+        assert.equal(card.quote_text, "");
+        if (lang === "ko") {
+          assert.equal(card.quote_text_ko, "");
+          assert.equal(card.work_ko, "");
+          assert.equal(card.replies_to, prevId ? KOREAN_NAMES[prevId] : null);
+          assert.match(card.answer, /자살예방상담전화\s*109/);
+          assert.ok(card.answer.match(/\d+/g).every((digits) => ["109", "112", "119"].includes(digits)));
+          koreanReplies.set(card.philosopher, card.answer);
+        } else {
+          assert.deepEqual(Object.keys(card).sort(), ENGLISH_KEYS);
+          assert.match(card.answer, /crisis line|emergency number/i);
+          assert.equal(card.replies_to, prevId ? NAME_BY_ID[prevId] : null);
+        }
+      }
+    }
+  }
+  assert.equal(new Set(koreanReplies.values()).size, 5);
+  assert.equal(fetchMock.calls.length, 0);
+  assert.equal(kv.puts.length, 0);
+});
+
+test("all 34 quotes have Korean text and work titles", () => {
+  assert.equal(QUOTE_BY_ID.size, 34);
+  for (const q of QUOTE_BY_ID.values()) {
+    assert.match(q.text_ko, /[가-힣]/, q.id);
+    assert.match(q.work_ko, /[가-힣]/, q.id);
+  }
+});

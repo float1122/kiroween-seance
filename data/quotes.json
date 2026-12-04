@@ -11,7 +11,9 @@
           "id": "seneca-01",
           "philosopher": "Seneca",
           "text": "There are more things, Lucilius, likely to frighten us than there are to crush us; we suffer more often in imagination than in reality.",
+          "text_ko": "루킬리우스여, 우리를 짓누를 만한 일보다 우리에게 겁을 줄 만한 일이 더 많다. 우리는 현실에서보다 상상 속에서 더 자주 고통받는다.",
           "work": "Letters to Lucilius, Letter 13",
+          "work_ko": "루킬리우스에게 보내는 편지 13",
           "locator": "Letter 13",
           "translator": "Richard Mott Gummere",
           "source_url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_13"
@@ -20,7 +22,9 @@
           "id": "seneca-02",
           "philosopher": "Seneca",
           "text": "While we are postponing, life speeds by.",
+          "text_ko": "우리가 미루는 동안 삶은 빠르게 흘러간다.",
           "work": "Letters to Lucilius, Letter 1",
+          "work_ko": "루킬리우스에게 보내는 편지 1",
           "locator": "Letter 1",
           "translator": "Richard Mott Gummere",
           "source_url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_1"
@@ -29,7 +33,9 @@
           "id": "seneca-03",
           "philosopher": "Seneca",
           "text": "It is not the man who has too little, but the man who craves more, that is poor.",
+          "text_ko": "가난한 사람은 가진 것이 너무 적은 사람이 아니라 더 갖기를 갈망하는 사람이다.",
           "work": "Letters to Lucilius, Letter 2",
+          "work_ko": "루킬리우스에게 보내는 편지 2",
           "locator": "Letter 2",
           "translator": "Richard Mott Gummere",
           "source_url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_2"
@@ -38,7 +44,9 @@
           "id": "seneca-04",
           "philosopher": "Seneca",
           "text": "Everywhere means nowhere.",
+          "text_ko": "어디에나 있다는 말은 그 어디에도 없다는 말이다.",
           "work": "Letters to Lucilius, Letter 2",
+          "work_ko": "루킬리우스에게 보내는 편지 2",
           "locator": "Letter 2",
           "translator": "Richard Mott Gummere",
           "source_url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_2"
@@ -47,7 +55,9 @@
           "id": "seneca-05",
           "philosopher": "Seneca",
           "text": "God is near you, he is with you, he is within you.",
+          "text_ko": "신은 네 곁에 있다. 너와 함께 있고 네 안에 있다.",
           "work": "Letters to Lucilius, Letter 41",
+          "work_ko": "루킬리우스에게 보내는 편지 41",
           "locator": "Letter 41",
           "translator": "Richard Mott Gummere",
           "source_url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_41"
@@ -56,7 +66,9 @@
           "id": "seneca-06",
           "philosopher": "Seneca",
           "text": "He suffers more than is necessary, who suffers before it is necessary.",
+          "text_ko": "괴로워할 필요가 생기기도 전에 괴로워하는 이는 필요 이상으로 괴로워한다.",
           "work": "Letters to Lucilius, Letter 98",
+          "work_ko": "루킬리우스에게 보내는 편지 98",
           "locator": "Letter 98",
           "translator": "Richard Mott Gummere",
           "source_url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_98"
@@ -65,7 +77,9 @@
           "id": "seneca-07",
           "philosopher": "Seneca",
           "text": "Begin at once to live, and count each separate day as a separate life.",
+          "text_ko": "당장 살기 시작하고 하루하루를 저마다 하나의 삶으로 헤아려야 한다.",
           "work": "Letters to Lucilius, Letter 101",
+          "work_ko": "루킬리우스에게 보내는 편지 101",
           "locator": "Letter 101",
           "translator": "Richard Mott Gummere",
           "source_url": "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_101"
@@ -81,7 +95,9 @@
           "id": "marcus-01",
           "philosopher": "Marcus Aurelius",
           "text": "If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgment about it.",
+          "text_ko": "네 밖에 있는 어떤 것 때문에 괴롭다면, 너를 뒤흔드는 것은 그것 자체가 아니라 그것에 대해 네가 내린 판단이다.",
           "work": "Meditations, Book IV",
+          "work_ko": "명상록 4권",
           "locator": "Book IV, 7",
           "translator": "George Long",
           "source_url": "https://www.gutenberg.org/ebooks/15877"
@@ -90,7 +106,9 @@
           "id": "marcus-02",
           "philosopher": "Marcus Aurelius",
           "text": "Since it is possible that thou mayest depart from life this very moment, regulate every act and thought accordingly.",
+          "text_ko": "네가 바로 이 순간 세상을 떠날 수도 있으니, 모든 행동과 생각을 그에 맞추어 가다듬어야 한다.",
           "work": "Meditations, Book II",
+          "work_ko": "명상록 2권",
           "locator": "Book II, 11",
           "translator": "George Long",
           "source_url": "https://www.gutenberg.org/ebooks/15877"
@@ -99,7 +117,9 @@
           "id": "marcus-03",
           "philosopher": "Marcus Aurelius",
           "text": "The universe is transformation: life is opinion.",
+          "text_ko": "우주는 변화다. 삶은 견해다.",
           "work": "Meditations, Book IV",
+          "work_ko": "명상록 4권",
           "locator": "Book IV, 3",
           "translator": "George Long",
           "source_url": "https://www.gutenberg.org/ebooks/15877"
@@ -108,7 +128,9 @@
           "id": "marcus-04",
           "philosopher": "Marcus Aurelius",
           "text": "No longer talk at all about the kind of man that a good man ought to be, but be such.",
+          "text_ko": "선한 사람은 어떤 사람이어야 하는지 더는 한마디도 하지 말고 스스로 그런 사람이 되어야 한다.",
           "work": "Meditations, Book X",
+          "work_ko": "명상록 10권",
           "locator": "Book X, 16",
           "translator": "George Long",
           "source_url": "https://www.gutenberg.org/ebooks/15877"
@@ -117,7 +139,9 @@
           "id": "marcus-05",
           "philosopher": "Marcus Aurelius",
           "text": "The best way of avenging thyself is not to become like the wrong-doer.",
+          "text_ko": "네가 복수하는 가장 좋은 방법은 잘못을 저지른 이처럼 되지 않는 것이다.",
           "work": "Meditations, Book VI",
+          "work_ko": "명상록 6권",
           "locator": "Book VI, 6",
           "translator": "George Long",
           "source_url": "https://www.gutenberg.org/ebooks/15877"
@@ -126,7 +150,9 @@
           "id": "marcus-06",
           "philosopher": "Marcus Aurelius",
           "text": "Do not act as if thou wert going to live ten thousand years. Death hangs over thee.",
+          "text_ko": "만 년을 살 것처럼 행동해서는 안 된다. 죽음이 네 머리 위에 드리워져 있다.",
           "work": "Meditations, Book IV",
+          "work_ko": "명상록 4권",
           "locator": "Book IV, 17",
           "translator": "George Long",
           "source_url": "https://www.gutenberg.org/ebooks/15877"
@@ -135,7 +161,9 @@
           "id": "marcus-07",
           "philosopher": "Marcus Aurelius",
           "text": "Take away thy opinion, and then there is taken away the complaint, 'I have been harmed.'",
+          "text_ko": "네 견해를 거두어야 한다. 그러면 ‘나는 해를 입었다’는 불평도 사라진다.",
           "work": "Meditations, Book VII",
+          "work_ko": "명상록 7권",
           "locator": "Book VII, 16",
           "translator": "George Long",
           "source_url": "https://www.gutenberg.org/ebooks/15877"
@@ -144,7 +172,9 @@
           "id": "marcus-08",
           "philosopher": "marcus",
           "text": "Such as are thy habitual thoughts, such also will be the character of thy mind; for the soul is dyed by the thoughts.",
+          "text_ko": "네가 늘 품는 생각이 어떠한가에 따라 네 마음도 그와 같은 성품을 띠게 된다. 영혼은 생각에 물들기 때문이다.",
           "work": "Meditations, Book V",
+          "work_ko": "명상록 5권",
           "locator": "Book V, 16",
           "translator": "George Long",
           "source_url": "https://www.gutenberg.org/ebooks/15877"
@@ -160,7 +190,9 @@
           "id": "epictetus-01",
           "philosopher": "Epictetus",
           "text": "Men are disturbed not by things, but by the views which they take of things.",
+          "text_ko": "사람의 마음을 어지럽히는 것은 사물 자체가 아니라 그 사물을 바라보는 관점이다.",
           "work": "The Enchiridion, V",
+          "work_ko": "엥케이리디온 5장",
           "locator": "Chapter 5",
           "translator": "Thomas Wentworth Higginson",
           "source_url": "https://www.gutenberg.org/ebooks/45109"
@@ -169,7 +201,9 @@
           "id": "epictetus-02",
           "philosopher": "Epictetus",
           "text": "There are things which are within our power, and there are things which are beyond our power.",
+          "text_ko": "우리의 힘이 미치는 일도 있고 우리의 힘이 미치지 않는 일도 있다.",
           "work": "The Enchiridion, I",
+          "work_ko": "엥케이리디온 1장",
           "locator": "Chapter 1",
           "translator": "Thomas Wentworth Higginson",
           "source_url": "https://www.gutenberg.org/ebooks/45109"
@@ -178,7 +212,9 @@
           "id": "epictetus-04",
           "philosopher": "Epictetus",
           "text": "Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well.",
+          "text_ko": "일이 네 뜻대로 일어나기를 요구하지 말고, 일이 일어나는 그대로 일어나기를 바라야 한다. 그러면 잘 지내게 될 것이다.",
           "work": "The Enchiridion, VIII",
+          "work_ko": "엥케이리디온 8장",
           "locator": "Chapter 8",
           "translator": "Thomas Wentworth Higginson",
           "source_url": "https://www.gutenberg.org/ebooks/45109"
@@ -187,7 +223,9 @@
           "id": "epictetus-05",
           "philosopher": "Epictetus",
           "text": "Lameness is an impediment to the leg, but not to the will.",
+          "text_ko": "다리를 저는 것은 다리에는 걸림돌이 되어도 의지에는 걸림돌이 되지 않는다.",
           "work": "The Enchiridion, IX",
+          "work_ko": "엥케이리디온 9장",
           "locator": "Chapter 9",
           "translator": "Thomas Wentworth Higginson",
           "source_url": "https://www.gutenberg.org/ebooks/45109"
@@ -196,7 +234,9 @@
           "id": "epictetus-06",
           "philosopher": "Epictetus",
           "text": "Remember that you are an actor in a drama of such sort as the Author chooses.",
+          "text_ko": "어떤 연극을 할지는 작가가 정하며 너는 그 연극의 배우임을 기억해야 한다.",
           "work": "The Enchiridion, XVII",
+          "work_ko": "엥케이리디온 17장",
           "locator": "Chapter 17",
           "translator": "Thomas Wentworth Higginson",
           "source_url": "https://www.gutenberg.org/ebooks/45109"
@@ -205,7 +245,9 @@
           "id": "epictetus-07",
           "philosopher": "Epictetus",
           "text": "Everything has two handles: one by which it may be borne, another by which it cannot.",
+          "text_ko": "모든 것에는 두 개의 손잡이가 있다. 한쪽을 잡으면 짊어질 수 있고 다른 쪽을 잡으면 짊어질 수 없다.",
           "work": "The Enchiridion, XLIII",
+          "work_ko": "엥케이리디온 43장",
           "locator": "Chapter 43",
           "translator": "Thomas Wentworth Higginson",
           "source_url": "https://www.gutenberg.org/ebooks/45109"
@@ -221,7 +263,9 @@
           "id": "schopenhauer-02",
           "philosopher": "Schopenhauer",
           "text": "You may look upon life as an unprofitable episode, disturbing the blessed calm of non-existence.",
+          "text_ko": "삶이란 비존재의 복된 고요를 어지럽히는 무익한 한 대목이라고 볼 수도 있다.",
           "work": "Studies in Pessimism: On the Sufferings of the World",
+          "work_ko": "염세주의 연구: 세상의 고통에 대하여",
           "locator": "On the Sufferings of the World",
           "translator": "T. Bailey Saunders",
           "source_url": "https://www.gutenberg.org/ebooks/10732"
@@ -230,7 +274,9 @@
           "id": "schopenhauer-03",
           "philosopher": "Schopenhauer",
           "text": "Every man takes the limits of his own field of vision for the limits of the world.",
+          "text_ko": "사람은 누구나 제 시야의 한계를 세계의 한계로 여긴다.",
           "work": "Studies in Pessimism: Further Psychological Observations",
+          "work_ko": "염세주의 연구: 심리에 관한 보충 관찰",
           "locator": "Further Psychological Observations",
           "translator": "T. Bailey Saunders",
           "source_url": "https://www.gutenberg.org/ebooks/10732"
@@ -239,7 +285,9 @@
           "id": "schopenhauer-06",
           "philosopher": "Schopenhauer",
           "text": "A man can be himself only so long as he is alone; and if he does not love solitude, he will not love freedom; for it is only when he is alone that he is really free.",
+          "text_ko": "사람이 자기 자신일 수 있는 것은 오직 혼자 있는 동안뿐이다. 고독을 사랑하지 않는 사람은 자유도 사랑하지 않을 것이다. 홀로 있을 때에만 참으로 자유롭기 때문이다.",
           "work": "Essays of Schopenhauer: Counsels and Maxims",
+          "work_ko": "쇼펜하우어 에세이: 충고와 격언",
           "locator": "Counsels and Maxims",
           "translator": "T. Bailey Saunders",
           "source_url": "https://www.gutenberg.org/ebooks/10715"
@@ -248,7 +296,9 @@
           "id": "schopenhauer-07",
           "philosopher": "Schopenhauer",
           "text": "We have to forfeit three-fourths of ourselves in order to become like other people.",
+          "text_ko": "우리가 남들과 같아지려면 우리 자신의 사분의 삼을 내주어야 한다.",
           "work": "Essays of Schopenhauer: Counsels and Maxims",
+          "work_ko": "쇼펜하우어 에세이: 충고와 격언",
           "locator": "Counsels and Maxims",
           "translator": "T. Bailey Saunders",
           "source_url": "https://www.gutenberg.org/ebooks/10715"
@@ -257,7 +307,9 @@
           "id": "schopenhauer-08",
           "philosopher": "schopenhauer",
           "text": "Every parting gives a foretaste of death; every coming together again a foretaste of the resurrection.",
+          "text_ko": "헤어질 때마다 죽음을 미리 맛보고, 다시 만날 때마다 부활을 미리 맛본다.",
           "work": "Studies in Pessimism: Further Psychological Observations",
+          "work_ko": "염세주의 연구: 심리에 관한 보충 관찰",
           "locator": "Further Psychological Observations",
           "translator": "T. Bailey Saunders",
           "source_url": "https://www.gutenberg.org/ebooks/10732"
@@ -266,7 +318,9 @@
           "id": "schopenhauer-09",
           "philosopher": "schopenhauer",
           "text": "Each day is a little life: every waking and rising a little birth, every fresh morning a little youth, every going to rest and sleep a little death.",
+          "text_ko": "하루는 저마다 작은 삶이다. 잠에서 깨어 일어나는 것은 그때마다 작은 탄생이고, 새로 밝는 아침은 저마다 작은 젊음이며, 잠자리에 들어 잠드는 것은 그때마다 작은 죽음이다.",
           "work": "Essays of Schopenhauer: Counsels and Maxims",
+          "work_ko": "쇼펜하우어 에세이: 충고와 격언",
           "locator": "Counsels and Maxims",
           "translator": "T. Bailey Saunders",
           "source_url": "https://www.gutenberg.org/ebooks/10715"
@@ -282,7 +336,9 @@
           "id": "buddha-01",
           "philosopher": "Buddha",
           "text": "All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts.",
+          "text_ko": "우리라는 존재의 모든 것은 우리가 해 온 생각의 결과다. 그것은 우리의 생각에 바탕을 두고 있으며 우리의 생각으로 이루어져 있다.",
           "work": "The Dhammapada, Verse 1",
+          "work_ko": "법구경 1게",
           "locator": "Verse 1",
           "translator": "F. Max Müller",
           "source_url": "https://www.gutenberg.org/ebooks/2017"
@@ -291,7 +347,9 @@
           "id": "buddha-02",
           "philosopher": "Buddha",
           "text": "If a man speaks or acts with an evil thought, pain follows him, as the wheel follows the foot of the ox that draws the carriage.",
+          "text_ko": "사람이 악한 생각을 품고 말하거나 행동하면 고통이 그를 뒤따른다. 수레바퀴가 수레를 끄는 소의 발을 뒤따르는 것과 같다.",
           "work": "The Dhammapada, Verse 1",
+          "work_ko": "법구경 1게",
           "locator": "Verse 1",
           "translator": "F. Max Müller",
           "source_url": "https://www.gutenberg.org/ebooks/2017"
@@ -300,7 +358,9 @@
           "id": "buddha-03",
           "philosopher": "Buddha",
           "text": "For hatred does not cease by hatred at any time: hatred ceases by love; this is an old rule.",
+          "text_ko": "미움은 그 어느 때에도 미움으로 사라지지 않기 때문이다. 미움은 사랑으로 사라진다. 이는 오래된 법칙이다.",
           "work": "The Dhammapada, Verse 5",
+          "work_ko": "법구경 5게",
           "locator": "Verse 5",
           "translator": "F. Max Müller",
           "source_url": "https://www.gutenberg.org/ebooks/2017"
@@ -309,7 +369,9 @@
           "id": "buddha-04",
           "philosopher": "Buddha",
           "text": "The fool who knows his foolishness, is wise at least so far. But a fool who thinks himself wise, he is called a fool indeed.",
+          "text_ko": "제 어리석음을 아는 어리석은 이는 적어도 그 점에서는 지혜롭다. 그러나 스스로 지혜롭다고 여기는 어리석은 이야말로 참으로 어리석은 이라 불린다.",
           "work": "The Dhammapada, Verse 63",
+          "work_ko": "법구경 63게",
           "locator": "Verse 63",
           "translator": "F. Max Müller",
           "source_url": "https://www.gutenberg.org/ebooks/2017"
@@ -318,7 +380,9 @@
           "id": "buddha-05",
           "philosopher": "Buddha",
           "text": "Well-makers lead the water (wherever they like); fletchers bend the arrow; carpenters bend a log of wood; wise people fashion themselves.",
+          "text_ko": "우물을 파는 이는 물을 (원하는 곳 어디로든) 이끈다. 화살을 만드는 이는 화살을 휘고, 목수는 통나무를 휘며, 지혜로운 이는 자기 자신을 빚는다.",
           "work": "The Dhammapada, Verse 80",
+          "work_ko": "법구경 80게",
           "locator": "Verse 80",
           "translator": "F. Max Müller",
           "source_url": "https://www.gutenberg.org/ebooks/2017"
@@ -327,7 +391,9 @@
           "id": "buddha-06",
           "philosopher": "Buddha",
           "text": "Health is the greatest of gifts, contentedness the best riches; trust is the best of relationships, Nirvana the highest happiness.",
+          "text_ko": "건강은 가장 큰 선물이고 만족할 줄 아는 마음은 가장 좋은 재물이다. 신뢰는 가장 좋은 관계이고 열반은 가장 높은 행복이다.",
           "work": "The Dhammapada, Verse 204",
+          "work_ko": "법구경 204게",
           "locator": "Verse 204",
           "translator": "F. Max Müller",
           "source_url": "https://www.gutenberg.org/ebooks/2017"
@@ -336,7 +402,9 @@
           "id": "buddha-07",
           "philosopher": "Buddha",
           "text": "You yourself must make an effort. The Tathagatas (Buddhas) are only preachers.",
+          "text_ko": "너 자신이 힘써야 한다. 여래(붓다)들은 가르침을 전하는 이들일 뿐이다.",
           "work": "The Dhammapada, Verse 276",
+          "work_ko": "법구경 276게",
           "locator": "Verse 276",
           "translator": "F. Max Müller",
           "source_url": "https://www.gutenberg.org/ebooks/2017"

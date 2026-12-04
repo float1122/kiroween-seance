@@ -22,7 +22,7 @@
     <header class="masthead">
       <div class="masthead-flame" aria-hidden="true"></div>
       <h1 class="title">Philosophers&rsquo; S&eacute;ance</h1>
-      <p class="subtitle">Ask the dead. They are kinder than you fear.</p>
+      <p class="subtitle" id="subtitle">Ask the dead. They are kinder than you fear.</p>
     </header>
 
     <section class="stage" aria-hidden="false">
@@ -51,7 +51,7 @@
     </section>
 
     <form class="ask" id="ask" autocomplete="off">
-      <label class="ask-label" for="worry">Ask the dead</label>
+      <label class="ask-label" id="askLabel" for="worry">Ask the dead</label>
       <input class="ask-input" id="worry" name="worry" type="text" maxlength="200"
              placeholder="One worry, in one line&hellip;" required />
       <button class="ask-button" id="summon" type="submit">Summon</button>
@@ -65,7 +65,7 @@
     <p class="status" id="status" aria-live="polite"></p>
 
     <footer class="footer">
-      <p>made by FLOAT &middot; <a href="https://kiroween.example/entries" rel="noopener">more entries</a></p>
+      <p id="credit">made by FLOAT &middot; <a id="moreEntries" href="https://kiroween.example/entries" rel="noopener">more entries</a></p>
     </footer>
 
   </div>

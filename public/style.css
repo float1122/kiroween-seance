@@ -190,6 +190,21 @@ body { background: var(--bg); color: var(--text); font-family: var(--serif); lin
 .footer { text-align: center; font-size: 0.68rem; color: var(--muted); }
 .footer a { color: var(--muted); }
 
+html:lang(ko) .title-ko { font-size: 0.85rem; color: var(--gold); }
+html:lang(ko) .ask { flex-wrap: wrap; }
+html:lang(ko) .quote-translation {
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  line-height: 1.6;
+  font-style: normal;
+  word-break: keep-all;
+}
+html:lang(ko) .quote-original {
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+html:lang(ko) .translation-credit { display: block; }
+
 /* ---------- Small screens: keep everything in one viewport ---------- */
 @media (max-width: 480px) {
   .stage { flex-direction: column; gap: 0.4rem; min-width: 0; }
