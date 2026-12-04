@@ -15,7 +15,7 @@ Built with Kiro for Kiroween 2026, **Costume Contest** category (as stated in `.
 3. The second and third philosophers open by reacting to the one before them (the card is tagged "replies to {name}").
 4. Each card ends with a quote shown with its work and a link to the source edition. Press **Ask again** to start over.
 
-No login, no storage, no share links, no analytics. Your worry is only held in memory for the length of the request.
+No login, no analytics. A séance is kept for one hour so it can be shared, and it only becomes a permanent page if you press **Share**.
 
 ## How Kiro was used
 

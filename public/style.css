@@ -205,6 +205,48 @@ html:lang(ko) .quote-original {
 }
 html:lang(ko) .translation-credit { display: block; }
 
+/* ---------- Waiting: the planchette turns while the dead are summoned ---------- */
+.planchette.waiting { animation: planchette-spin 1.6s linear infinite; }
+@keyframes planchette-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes planchette-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+
+/* ---------- After a séance: share / save image / ask another ---------- */
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.actions[hidden] { display: none; }
+.action-button {
+  padding: 0.4rem 0.9rem;
+  font: inherit; font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  background: var(--card);
+  border: 1px solid var(--gold);
+  border-radius: 0.35rem;
+  cursor: pointer;
+}
+.action-button:hover { background: #221b12; }
+.action-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.action-button:disabled { color: var(--muted); border-color: var(--hairline); cursor: wait; }
+.action-note { flex-basis: 100%; text-align: center; font-size: 0.75rem; font-style: italic; color: var(--muted); min-height: 1.1rem; }
+.candles.many { flex-wrap: wrap; justify-content: center; }
+
+/* ---------- Shared séance page (/s/<id>) ---------- */
+.share-worry {
+  padding: 0.5rem 0.9rem;
+  border-left: 2px solid var(--gold);
+  font-style: italic;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+.share-page .cards { overflow: visible; }
+.share-back { text-align: center; }
+.share-back .ask-button { display: inline-block; text-decoration: none; }
+
 /* ---------- Small screens: keep everything in one viewport ---------- */
 @media (max-width: 480px) {
   .stage { flex-direction: column; gap: 0.4rem; min-width: 0; }
@@ -213,6 +255,7 @@ html:lang(ko) .translation-credit { display: block; }
   .ask-label { flex-basis: 100%; order: -1; }
   .ask-button { flex: 0 0 auto; }
   .candles { flex-wrap: nowrap; min-width: 0; }
+  .candles.many { flex-wrap: wrap; max-width: 100%; }
   .candle-name { font-size: 0.5rem; letter-spacing: 0.06em; }
   .cards { gap: 0.4rem; }
   .card { padding: 0.4rem 0.6rem; }
@@ -221,6 +264,7 @@ html:lang(ko) .translation-credit { display: block; }
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .planchette { transition: none; }
+  .planchette.waiting { animation: planchette-pulse 2.4s ease-in-out infinite; }
   .candle.lit .flame, .masthead-flame { animation: none; }
   .card { opacity: 1; }
   .card.arrived { animation: none; opacity: 1; }

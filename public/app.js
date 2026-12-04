@@ -24,9 +24,18 @@ const STRINGS = {
     source: "(source)",
     planchette: "Planchette on the ouija board",
     candles: "Three candles, one for each summoned philosopher",
+    candlesMany: "Candles, one for each summoned philosopher",
     cards: "Answers from the dead",
     credit: "made by FLOAT",
     moreEntries: "more entries",
+    share: "Share",
+    save: "Save image",
+    more: "Ask another philosopher",
+    copied: "Link copied",
+    shareError: "The link would not hold. Try again in a moment.",
+    moreError: "No one else answered this time. Try again in a moment.",
+    saveError: "The image would not form. Try again in a moment.",
+    faded: "This séance has faded; ask again to share.",
   },
   ko: {
     title: "철학자들의 강령회",
@@ -48,9 +57,18 @@ const STRINGS = {
     translationCredit: "영역본을 바탕으로 FLOAT가 옮김",
     planchette: "위자 보드 위의 지시판",
     candles: "불러낸 철학자마다 하나씩 놓인 초 세 자루",
+    candlesMany: "불러낸 철학자마다 하나씩 놓인 초",
     cards: "망자들의 대답",
     credit: "FLOAT 제작",
     moreEntries: "다른 출품작 보기",
+    share: "공유하기",
+    save: "이미지 저장",
+    more: "다른 철학자에게 더 묻기",
+    copied: "링크를 복사했어요",
+    shareError: "링크를 만들지 못했어요. 잠시 뒤 다시 해 주세요.",
+    moreError: "이번엔 아무도 답하지 않았어요. 잠시 뒤 다시 해 주세요.",
+    saveError: "이미지를 만들지 못했어요. 잠시 뒤 다시 해 주세요.",
+    faded: "시간이 지나 이 강령회는 흩어졌어요. 다시 물어보면 공유할 수 있어요.",
   },
 };
 const strings = STRINGS[lang];
@@ -234,7 +252,48 @@ async function spellName(name) {
   for (const letter of letters) await glideToLetter(letter);
 }
 
+/* The planchette turns while we wait for the dead (CSS only; reduced motion pulses instead). */
+function setWaiting(on) {
+  els.planchette.classList.toggle("waiting", on);
+}
+
+/* Séances start with three candles; "ask another" adds up to two more. */
+function ensureCandle(index) {
+  while (els.candles.length <= index) {
+    const n = els.candles.length + 1;
+    const candle = els.candles[0].cloneNode(true);
+    candle.id = "candle-" + n;
+    candle.classList.remove("lit", "dimmed");
+    const name = candle.querySelector(".candle-name");
+    name.id = "candle-name-" + n;
+    name.textContent = "?";
+    document.getElementById("candles").appendChild(candle);
+    els.candles.push(candle);
+    els.candleNames.push(name);
+  }
+  const box = document.getElementById("candles");
+  const many = els.candles.length > 3;
+  if (many !== box.classList.contains("many")) {
+    box.classList.toggle("many", many);
+    box.setAttribute("aria-label", many ? strings.candlesMany : strings.candles);
+  }
+}
+
+/* Back to the three candles of a fresh séance. */
+function trimCandles() {
+  while (els.candles.length > 3) {
+    els.candles.pop().remove();
+    els.candleNames.pop();
+  }
+  const box = document.getElementById("candles");
+  if (box.classList.contains("many")) {
+    box.classList.remove("many");
+    box.setAttribute("aria-label", strings.candles); // back to "three candles"
+  }
+}
+
 function lightCandle(index, name) {
+  ensureCandle(index);
   els.candles[index].classList.add("lit");
   els.candles[index].classList.remove("dimmed");
   els.candleNames[index].textContent = name;
@@ -261,7 +320,8 @@ async function fetchSeance(worry) {
   if (!res.ok) throw new Error("api-" + res.status);
   const data = await res.json();
   if (!data || !Array.isArray(data.answers) || data.answers.length !== 3) throw new Error("malformed");
-  return { source: "api", answers: data.answers };
+  const shareId = typeof data.share_id === "string" && /^[A-Za-z0-9_-]{10}$/.test(data.share_id) ? data.share_id : null;
+  return { source: "api", answers: data.answers, shareId };
 }
 
 /* Local rehearsal: 3 of 5, sequenced, real quotes, reactive openers. */
@@ -372,9 +432,11 @@ function renderCard(a, philosopherName) {
 }
 
 async function runSeance(payload) {
+  setWaiting(false); // the first philosopher starts spelling
   resetPlanchette();
   els.cards.textContent = "";
   const answers = payload.answers.length === 3 ? sanitizeAnswers(payload.answers) : demoSeance().answers;
+  payload.shown = answers;
   for (let i = 0; i < answers.length; i++) {
     const a = answers[i];
     const name = displayName(a.philosopher);
@@ -394,6 +456,9 @@ async function startSeance(worry) {
   els.button.disabled = true;
   els.error.hidden = true;
   els.status.textContent = strings.waiting;
+  hideActions();
+  trimCandles();
+  setWaiting(true);
   let payload;
   try {
     payload = await fetchSeance(worry);
@@ -405,6 +470,7 @@ async function startSeance(worry) {
       link.rel = "noopener";
       link.textContent = strings.demoLink;
       els.status.replaceChildren(strings.rest + " ", link, ".");
+      setWaiting(false);
       els.input.disabled = false;
       els.button.disabled = false;
       extinguishCandles();
@@ -417,11 +483,299 @@ async function startSeance(worry) {
   if (payload.source === "demo") {
     els.status.textContent = strings.demo;
   }
+  showActions(worry, payload);
   els.input.disabled = false;
   els.button.disabled = false;
   els.button.textContent = strings.again;
   els.input.focus();
 }
+
+/* ---------- After a séance: share, save image, ask another ---------- */
+
+const current = { worry: "", answers: [], shareId: null };
+
+function actionButton(label) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "action-button";
+  b.textContent = label;
+  return b;
+}
+
+const actions = {
+  box: document.createElement("div"),
+  share: actionButton(strings.share),
+  save: actionButton(strings.save),
+  more: actionButton(strings.more),
+  note: document.createElement("p"),
+};
+actions.box.className = "actions";
+actions.box.hidden = true;
+actions.note.className = "action-note";
+actions.note.setAttribute("aria-live", "polite");
+actions.box.append(actions.share, actions.save, actions.more, actions.note);
+els.cards.after(actions.box);
+
+function hideActions() {
+  actions.box.hidden = true;
+  actions.note.textContent = "";
+}
+
+/* Crisis replies carry no quote at all; they get no buttons. Demo séances get Save image only. */
+function showActions(worry, payload) {
+  const answers = payload.shown || [];
+  const crisis = payload.source === "api" && answers.every((a) => !a.quote_text);
+  if (crisis || !answers.length) return;
+  current.worry = worry;
+  current.answers = answers.slice();
+  current.shareId = payload.source === "api" ? payload.shareId || null : null;
+  actions.share.hidden = !current.shareId;
+  actions.more.hidden = !current.shareId || current.answers.length >= Object.keys(ROSTER).length;
+  actions.share.disabled = actions.save.disabled = actions.more.disabled = false;
+  actions.note.textContent = "";
+  actions.box.hidden = false;
+}
+
+/* The pending séance expired (one hour): hide the button and say so gently, no retry prompt. */
+function showFaded(button) {
+  button.hidden = true;
+  actions.note.textContent = strings.faded;
+}
+
+async function shareSeance() {
+  actions.share.disabled = true;
+  actions.more.disabled = true; // no "ask another" while the share is being written
+  actions.note.textContent = "";
+  try {
+    const res = await fetch("/api/share", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: current.shareId }),
+    });
+    if (res.status === 404) {
+      showFaded(actions.share);
+      return;
+    }
+    const data = res.ok ? await res.json() : null;
+    if (!data || typeof data.url !== "string") throw new Error("share-" + res.status);
+    const url = new URL(data.url, location.origin).href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: document.title, url });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return; // the visitor closed the sheet
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      actions.note.textContent = strings.copied;
+    } catch {
+      actions.note.textContent = url; // no clipboard: show the link to copy by hand
+    }
+  } catch {
+    actions.note.textContent = strings.shareError;
+  } finally {
+    actions.share.disabled = false;
+    actions.more.disabled = false;
+  }
+}
+
+async function askAnother() {
+  if (!current.shareId) return;
+  actions.more.disabled = true;
+  actions.share.disabled = true; // no share while a new answer is being written
+  els.button.disabled = true;
+  actions.note.textContent = "";
+  els.status.textContent = strings.waiting;
+  setWaiting(true);
+  try {
+    const res = await fetch("/api/more", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: current.shareId }),
+    });
+    if (res.status === 429) {
+      setWaiting(false);
+      const link = document.createElement("a");
+      link.href = DEMO_VIDEO_URL;
+      link.rel = "noopener";
+      link.textContent = strings.demoLink;
+      els.status.replaceChildren(strings.rest + " ", link, ".");
+      actions.more.disabled = false;
+      return;
+    }
+    if (res.status === 404) {
+      setWaiting(false);
+      els.status.textContent = "";
+      showFaded(actions.more);
+      return;
+    }
+    if (res.status === 409) {
+      setWaiting(false);
+      els.status.textContent = "";
+      actions.more.hidden = true;
+      return;
+    }
+    const data = res.ok ? await res.json() : null;
+    if (!data || !data.answer || !ROSTER[data.answer.philosopher]) throw new Error("more-" + res.status);
+    const [a] = sanitizeAnswers([data.answer]);
+    setWaiting(false);
+    resetPlanchette();
+    const index = current.answers.length;
+    const name = displayName(a.philosopher);
+    els.status.textContent = strings.arriving(name);
+    lightCandle(index, name);
+    await spellName(ROSTER[a.philosopher].name);
+    renderCard(a, name);
+    current.answers.push(a);
+    await sleep(REDUCED_MOTION.matches ? 0 : 450);
+    extinguishCandles();
+    resetPlanchette();
+    els.status.textContent = "";
+    actions.more.hidden = current.answers.length >= Object.keys(ROSTER).length;
+    actions.more.disabled = false;
+  } catch {
+    setWaiting(false);
+    resetPlanchette();
+    els.status.textContent = "";
+    actions.note.textContent = strings.moreError;
+    actions.more.disabled = false;
+  } finally {
+    actions.share.disabled = false;
+    els.button.disabled = false;
+  }
+}
+
+/* ---------- Save image: the conversation drawn on a canvas ---------- */
+
+const CARD_W = 1080;
+const PAD = 72;
+
+/* Word wrap that also breaks words longer than a line (long Korean runs, URLs). */
+function wrapLines(ctx, text, maxWidth) {
+  const lines = [];
+  for (const paragraph of String(text).split("\n")) {
+    let line = "";
+    for (const word of paragraph.split(/\s+/).filter(Boolean)) {
+      const tryLine = line ? line + " " + word : word;
+      if (ctx.measureText(tryLine).width <= maxWidth) { line = tryLine; continue; }
+      if (line) lines.push(line);
+      line = "";
+      if (ctx.measureText(word).width <= maxWidth) { line = word; continue; }
+      for (const ch of Array.from(word)) {
+        if (ctx.measureText(line + ch).width > maxWidth && line) { lines.push(line); line = ""; }
+        line += ch;
+      }
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+
+/* Lays out (and, when draw is true, paints) the card; returns the total height. */
+function layoutImage(ctx, draw) {
+  const css = getComputedStyle(document.documentElement);
+  const color = (name, fallback) => css.getPropertyValue(name).trim() || fallback;
+  const c = {
+    bg: color("--bg", "#0d0b09"), text: color("--text", "#e8dfd0"), muted: color("--muted", "#b5aa96"),
+    gold: color("--gold", "#c9a227"), card: color("--card", "#171310"), hairline: color("--hairline", "rgba(201,162,39,0.35)"),
+  };
+  const serif = color("--serif", "Georgia, serif");
+  const inner = CARD_W - PAD * 2;
+  let y = PAD;
+  const text = (str, { size, style = "", fill = c.text, x = PAD, width = inner, lh = 1.5, align = "left" }) => {
+    ctx.font = `${style} ${size}px ${serif}`.trim();
+    const lines = wrapLines(ctx, str, width);
+    for (const line of lines) {
+      if (draw) {
+        ctx.fillStyle = fill;
+        ctx.textAlign = align;
+        ctx.fillText(line, align === "center" ? CARD_W / 2 : x, y + size);
+      }
+      y += Math.round(size * lh);
+    }
+  };
+
+  text("PHILOSOPHERS\u2019 S\u00C9ANCE", { size: 44, style: "600", fill: c.gold, align: "center", lh: 1.3 });
+  if (lang === "ko") text(strings.title, { size: 30, fill: c.gold, align: "center", lh: 1.4 });
+  y += 28;
+
+  const worryTop = y;
+  text("\u201C" + current.worry + "\u201D", { size: 34, style: "italic", x: PAD + 28, width: inner - 28 });
+  if (draw) { ctx.fillStyle = c.gold; ctx.fillRect(PAD, worryTop, 4, y - worryTop); }
+  y += 36;
+
+  for (const a of current.answers) {
+    const top = y;
+    const cx = PAD + 36;
+    const cw = inner - 60;
+    if (draw) { // card background first; height comes from a dry run below
+      ctx.fillStyle = c.card;
+      ctx.fillRect(PAD, top, inner, a._h || 0);
+      ctx.fillStyle = c.gold;
+      ctx.fillRect(PAD, top, 4, a._h || 0);
+    }
+    y += 26;
+    text(displayName(a.philosopher).toUpperCase(), { size: 28, fill: c.gold, x: cx, width: cw, lh: 1.4 });
+    if (a.replies_to) text(strings.repliesTo(a.replies_to), { size: 22, style: "italic", fill: c.muted, x: cx, width: cw, lh: 1.4 });
+    y += 6;
+    text(a.answer, { size: 30, x: cx, width: cw, lh: 1.55 });
+    if (a.quote_text) {
+      y += 14;
+      const qTop = y;
+      const qx = cx + 24;
+      const qw = cw - 24;
+      if (lang === "ko" && a.quote_text_ko) text(a.quote_text_ko, { size: 28, x: qx, width: qw, lh: 1.6 });
+      text("\u201C" + a.quote_text + "\u201D", {
+        size: lang === "ko" ? 22 : 26, style: "italic", fill: lang === "ko" ? c.muted : c.text, x: qx, width: qw, lh: 1.5,
+      });
+      const work = lang === "ko" ? a.work_ko || a.work : a.work;
+      text([work, a.translator].filter(Boolean).join(" \u00B7 "), { size: 20, fill: c.muted, x: qx, width: qw, lh: 1.5 });
+      if (draw) { ctx.fillStyle = c.hairline; ctx.fillRect(cx, qTop, 2, y - qTop); }
+    }
+    y += 26;
+    if (!draw) a._h = y - top;
+    y += 20;
+  }
+
+  y += 16;
+  text("kiroween-seance.pages.dev", { size: 24, fill: c.muted, align: "center", lh: 1.4 });
+  return y + PAD - 20;
+}
+
+async function saveImage() {
+  actions.save.disabled = true;
+  actions.note.textContent = "";
+  try {
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = CARD_W;
+    current.answers = current.answers.map((a) => ({ ...a })); // dry-run heights live on copies
+    canvas.height = layoutImage(ctx, false); // resizing resets the context, so draw afterwards
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim() || "#0d0b09";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    layoutImage(ctx, true);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("no-blob");
+    const href = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = href;
+    link.download = "seance-" + (current.shareId || Date.now()) + ".png";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 60000); // slow devices may start the download late
+  } catch {
+    actions.note.textContent = strings.saveError;
+  } finally {
+    actions.save.disabled = false;
+  }
+}
+
+actions.share.addEventListener("click", shareSeance);
+actions.save.addEventListener("click", saveImage);
+actions.more.addEventListener("click", askAnother);
 
 // Form validation (AC-1.1, AC-1.2).
 els.form.addEventListener("submit", (e) => {
